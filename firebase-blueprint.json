@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "usernameIndex": {
+      "title": "Username Registry Entry",
+      "description": "Maps a unique lowercase username to a player's Firebase UID for exact lookups during registration and friend requests.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this username."
+        },
+        "usernameLower": {
+          "type": "string",
+          "description": "Lowercase normalized username (3-20 chars, alphanumeric, _, -)."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Original casing display username."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when username was claimed."
+        }
+      },
+      "required": ["uid", "usernameLower", "displayName", "createdAt"]
+    },
+    "publicProfile": {
+      "title": "Player Public Profile",
+      "description": "Global Dingle Craft player profile storing custom username, avatar, description, About Me status, anti-cheat Dingle Coins, kill count, and unlocked marketplace skins/texture packs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "username": {
+          "type": "string",
+          "description": "Display username (3-20 chars)."
+        },
+        "usernameLower": {
+          "type": "string",
+          "description": "Lowercase normalized username matching /usernames/{usernameLower}."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Preset avatar ID ('preset:...') or small compressed image data URL (<= 32KB)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Player bio description (<= 200 chars)."
+        },
+        "aboutMe": {
+          "type": "string",
+          "description": "Short About Me status line (<= 60 chars)."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Global Dingle Coins earned via hostile mob kills, PvP, or gameplay loot. Starts at 1000; zero admin bypass."
+        },
+        "kills": {
+          "type": "integer",
+          "description": "Total hostile mob kills (zombies, skeletons, creepers, spiders, slimes, end shadows, angels)."
+        },
+        "pvpKills": {
+          "type": "integer",
+          "description": "Total PvP player eliminations."
+        },
+        "ownedSkins": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of Marketplace skin IDs owned by the player."
+        },
+        "ownedPacks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of Marketplace texture pack IDs owned by the player."
+        },
+        "ownedCapes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of Marketplace cape IDs owned by the player."
+        },
+        "lastCoinAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforcing cooldown between coin award claims."
+        },
+        "lastBossAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforcing the 6-hour Angel Boss respawn & +6000 coin reward cooldown."
+        },
+        "lastDailyAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp enforcing daily reward claim cooldown."
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Current daily reward streak day count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile mutation."
+        }
+      },
+      "required": [
+        "ownerId",
+        "username",
+        "usernameLower",
+        "avatarUrl",
+        "description",
+        "aboutMe",
+        "coins",
+        "kills",
+        "ownedSkins",
+        "ownedPacks",
+        "lastCoinAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "friendRequest": {
+      "title": "Friend Request",
+      "description": "Directed friend request between two registered players. Deterministic ID is '{fromUid}_{toUid}'.",
+      "type": "object",
+      "properties": {
+        "fromUid": {
+          "type": "string",
+          "description": "Sender Firebase Auth UID."
+        },
+        "fromUsername": {
+          "type": "string",
+          "description": "Snapshot of sender username."
+        },
+        "fromAvatar": {
+          "type": "string",
+          "description": "Snapshot of sender avatarUrl."
+        },
+        "toUid": {
+          "type": "string",
+          "description": "Recipient Firebase Auth UID."
+        },
+        "toUsername": {
+          "type": "string",
+          "description": "Snapshot of recipient username."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined"],
+          "description": "Lifecycle state; accepted and declined are terminal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when request was sent."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last status transition."
+        }
+      },
+      "required": [
+        "fromUid",
+        "fromUsername",
+        "fromAvatar",
+        "toUid",
+        "toUsername",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "publicServer": {
+      "title": "Public Multiplayer Server",
+      "description": "Persistent public multiplayer room registered by its host so any player can browse and join.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Uppercase room join code (3-16 chars)." },
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the server host." },
+        "hostName": { "type": "string", "description": "Display name of the host." },
+        "worldName": { "type": "string", "description": "World / server display title." },
+        "gameMode": { "type": "string", "enum": ["survival", "hardcore", "creative"] },
+        "worldTemplate": { "type": "string", "enum": ["classic", "oneblock", "skyblock", "pvp", "skyfactory", "luckywars", "smp"] },
+        "serverUrl": { "type": "string", "description": "HTTP/HTTPS base URL of the relay server." },
+        "players": { "type": "integer", "description": "Current player count." },
+        "isPublic": { "type": "boolean", "description": "Whether server is listed publicly." },
+        "status": { "type": "string", "enum": ["online", "offline"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomCode", "ownerId", "hostName", "worldName", "gameMode",
+        "worldTemplate", "serverUrl", "players", "isPublic", "status",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/usernames/{usernameLower}": {
+      "schema": "#/entities/usernameIndex",
+      "description": "Unique lowercase username registry. Exact get only (list denied)."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": "#/entities/publicProfile",
+      "description": "Global player profile with anti-cheat coins and unlocked marketplace assets. Exact get only (list denied)."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": "#/entities/friendRequest",
+      "description": "Scoped friend requests between registered players using deterministic ID '{fromUid}_{toUid}'."
+    },
+    "/publicServers/{roomCode}": {
+      "schema": "#/entities/publicServer",
+      "description": "Global directory of host-published persistent public multiplayer servers."
+    }
+  }
+}

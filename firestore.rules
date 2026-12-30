@@ -1,0 +1,362 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny for everything not explicitly allowed below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() >= 2 && code.size() <= 16 && code.matches('^[A-Z0-9_-]+$');
+    }
+
+    function isValidUsername(name) {
+      return name is string && name.size() >= 3 && name.size() <= 20 && name.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isValidUsernameLower(name) {
+      return name is string && name.size() >= 3 && name.size() <= 20 && name.matches('^[a-z0-9_-]+$');
+    }
+
+    function isValidAvatarUrl(url) {
+      return url is string
+        && url.size() <= 32768
+        && (
+          url == ''
+          || url.matches('^preset:[a-z0-9_-]{1,24}$')
+          || url.matches('^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$')
+        );
+    }
+
+    function isValidUsernameEntry(data) {
+      return data.keys().hasAll(['uid', 'usernameLower', 'displayName', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'usernameLower', 'displayName', 'createdAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && isValidUsernameLower(data.usernameLower)
+        && isValidUsername(data.displayName)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll([
+          'ownerId', 'username', 'usernameLower', 'avatarUrl', 'description',
+          'aboutMe', 'coins', 'kills', 'ownedSkins', 'ownedPacks',
+          'lastCoinAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'username', 'usernameLower', 'avatarUrl', 'description',
+          'aboutMe', 'coins', 'kills', 'pvpKills', 'ownedSkins', 'ownedPacks',
+          'ownedCapes', 'lastCoinAt', 'lastBossAt', 'lastDailyAt', 'dailyStreak',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && isValidUsername(data.username)
+        && isValidUsernameLower(data.usernameLower)
+        && data.username.lower() == data.usernameLower
+        && isValidAvatarUrl(data.avatarUrl)
+        && data.description is string && data.description.size() <= 200
+        && data.aboutMe is string && data.aboutMe.size() <= 60
+        && data.coins is int && data.coins >= 0 && data.coins <= 10000000
+        && data.kills is int && data.kills >= 0 && data.kills <= 10000000
+        && (!('pvpKills' in data) || (data.pvpKills is int && data.pvpKills >= 0 && data.pvpKills <= 10000000))
+        && data.ownedSkins is list && data.ownedSkins.size() <= 40
+        && data.ownedPacks is list && data.ownedPacks.size() <= 40
+        && (!('ownedCapes' in data) || (data.ownedCapes is list && data.ownedCapes.size() <= 40))
+        && data.lastCoinAt is timestamp
+        && (!('lastBossAt' in data) || data.lastBossAt is timestamp)
+        && (!('lastDailyAt' in data) || data.lastDailyAt is timestamp)
+        && (!('dailyStreak' in data) || (data.dailyStreak is int && data.dailyStreak >= 0 && data.dailyStreak <= 365))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFriendRequest(data) {
+      return data.keys().hasAll([
+          'fromUid', 'fromUsername', 'fromAvatar', 'toUid', 'toUsername',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fromUid', 'fromUsername', 'fromAvatar', 'toUid', 'toUsername',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.fromUid is string && data.fromUid.size() >= 1 && data.fromUid.size() <= 128
+        && isValidUsername(data.fromUsername)
+        && isValidAvatarUrl(data.fromAvatar)
+        && data.toUid is string && data.toUid.size() >= 1 && data.toUid.size() <= 128
+        && isValidUsername(data.toUsername)
+        && data.status in ['pending', 'accepted', 'declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicServer(data) {
+      return data.keys().hasAll([
+          'roomCode', 'ownerId', 'hostName', 'worldName', 'gameMode',
+          'worldTemplate', 'serverUrl', 'players', 'isPublic', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'roomCode', 'ownerId', 'hostName', 'worldName', 'gameMode',
+          'worldTemplate', 'serverUrl', 'players', 'isPublic', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidRoomCode(data.roomCode)
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 24
+        && data.worldName is string && data.worldName.size() >= 1 && data.worldName.size() <= 48
+        && data.gameMode in ['survival', 'hardcore', 'creative']
+        && data.worldTemplate in ['classic', 'oneblock', 'skyblock', 'pvp', 'skyfactory', 'luckywars', 'smp']
+        && data.serverUrl is string && data.serverUrl.size() <= 256
+        && data.players is int && data.players >= 0 && data.players <= 64
+        && data.isPublic is bool
+        && data.status in ['online', 'offline']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Read-only connectivity probe used by client startup check.
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Unique lowercase username index. Exact lookup only (list disabled to prevent scraping).
+    match /usernames/{usernameLower} {
+      allow get: if isSignedIn() && isValidUsernameLower(usernameLower);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidUsernameLower(usernameLower)
+        && isValidUsernameEntry(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().usernameLower == usernameLower
+        && incoming().displayName.lower() == usernameLower
+        && incoming().createdAt == request.time
+        && !exists(/databases/$(database)/documents/usernames/$(usernameLower));
+      allow update: if false;
+      allow delete: if isSignedIn() && existing().uid == request.auth.uid;
+    }
+
+    // Global player profiles with strict anti-cheat coin rules and zero admin bypass.
+    match /publicProfiles/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && incoming().ownerId == userId
+        && incoming().coins == 1000
+        && incoming().kills == 0
+        && (!('pvpKills' in incoming()) || incoming().pvpKills == 0)
+        && incoming().ownedSkins.size() == 0
+        && incoming().ownedPacks.size() == 0
+        && (!('ownedCapes' in incoming()) || incoming().ownedCapes.size() == 0)
+        && (!('dailyStreak' in incoming()) || incoming().dailyStreak == 0)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().lastCoinAt == request.time
+        && (!('lastBossAt' in incoming()) || incoming().lastBossAt == request.time)
+        && (!('lastDailyAt' in incoming()) || incoming().lastDailyAt == request.time)
+        && getAfter(/databases/$(database)/documents/usernames/$(incoming().usernameLower)).data.uid == request.auth.uid;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidPublicProfile(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Action 1: Profile metadata edit (cannot touch coins, kills, owned assets, or cooldowns).
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'username', 'usernameLower', 'avatarUrl', 'description', 'aboutMe', 'updatedAt'
+            ])
+            && incoming().updatedAt == request.time
+            && (
+              incoming().usernameLower == existing().usernameLower
+              || getAfter(/databases/$(database)/documents/usernames/$(incoming().usernameLower)).data.uid == request.auth.uid
+            )
+          )
+          // Action 2: Earn coins from mobs (zombie +20, skeleton +40, creeper +200), PvP, or gameplay (max +200, 2s cooldown).
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'coins', 'kills', 'pvpKills', 'lastCoinAt', 'updatedAt'
+            ])
+            && incoming().coins > existing().coins
+            && incoming().coins - existing().coins <= 200
+            && incoming().kills >= existing().kills
+            && incoming().kills - existing().kills <= 1
+            && (
+              !('pvpKills' in incoming())
+              || (
+                incoming().pvpKills >= (existing().get('pvpKills', 0))
+                && incoming().pvpKills - (existing().get('pvpKills', 0)) <= 1
+              )
+            )
+            && request.time >= existing().lastCoinAt + duration.value(2, 's')
+            && incoming().lastCoinAt == request.time
+            && incoming().updatedAt == request.time
+          )
+          // Action 3: Marketplace purchase (spends >= 20 coins and unlocks exactly 1 skin, pack, or cape).
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'coins', 'ownedSkins', 'ownedPacks', 'ownedCapes', 'updatedAt'
+            ])
+            && incoming().coins >= 0
+            && existing().coins - incoming().coins >= 20
+            && incoming().ownedSkins.size() >= existing().ownedSkins.size()
+            && incoming().ownedPacks.size() >= existing().ownedPacks.size()
+            && (incoming().get('ownedCapes', []).size() >= existing().get('ownedCapes', []).size())
+            && (
+              (incoming().ownedSkins.size() - existing().ownedSkins.size())
+              + (incoming().ownedPacks.size() - existing().ownedPacks.size())
+              + (incoming().get('ownedCapes', []).size() - existing().get('ownedCapes', []).size())
+            ) == 1
+            && incoming().ownedSkins.hasAll(existing().ownedSkins)
+            && incoming().ownedPacks.hasAll(existing().ownedPacks)
+            && (incoming().get('ownedCapes', []).hasAll(existing().get('ownedCapes', [])))
+            && incoming().updatedAt == request.time
+          )
+          // Action 4: Consumable Marketplace item purchase / Bitcoin investment (spends >= 20 coins, cannot grant cosmetics).
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['coins', 'updatedAt'])
+            && incoming().coins >= 0
+            && existing().coins - incoming().coins >= 20
+            && incoming().updatedAt == request.time
+          )
+          // Action 5: Angel's Realm Boss victory (exact +6000 credits, strict 6-hour server cooldown).
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'coins', 'kills', 'lastBossAt', 'updatedAt'
+            ])
+            && incoming().coins - existing().coins == 6000
+            && incoming().kills >= existing().kills
+            && incoming().kills - existing().kills <= 1
+            && (
+              !('lastBossAt' in existing())
+              || existing().lastBossAt == existing().createdAt
+              || request.time >= existing().lastBossAt + duration.value(6, 'h')
+            )
+            && incoming().lastBossAt == request.time
+            && incoming().updatedAt == request.time
+          )
+          // Action 6: Daily Reward claim (+1..2500 coins, 20-hour cooldown).
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'coins', 'lastDailyAt', 'dailyStreak', 'updatedAt'
+            ])
+            && incoming().coins > existing().coins
+            && incoming().coins - existing().coins <= 2500
+            && incoming().dailyStreak is int && incoming().dailyStreak >= 1 && incoming().dailyStreak <= 365
+            && (
+              !('lastDailyAt' in existing())
+              || existing().lastDailyAt == existing().createdAt
+              || request.time >= existing().lastDailyAt + duration.value(20, 'h')
+            )
+            && incoming().lastDailyAt == request.time
+            && incoming().updatedAt == request.time
+          )
+          // Action 7: Vault deposit / Dingle Lucky Block / Lucky Wars match prize (+1..3000 coins, 60s anti-dupe cooldown).
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'coins', 'lastCoinAt', 'updatedAt'
+            ])
+            && incoming().coins > existing().coins
+            && incoming().coins - existing().coins <= 3000
+            && request.time >= existing().lastCoinAt + duration.value(60, 's')
+            && incoming().lastCoinAt == request.time
+            && incoming().updatedAt == request.time
+          )
+        );
+
+      allow delete: if isOwner(userId);
+    }
+
+    // Scoped friend requests using deterministic ID "{fromUid}_{toUid}".
+    match /friendRequests/{requestId} {
+      allow get: if isSignedIn()
+        && isValidId(requestId)
+        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+
+      allow list: if isSignedIn()
+        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+
+      allow create: if isSignedIn()
+        && isValidId(requestId)
+        && isValidFriendRequest(incoming())
+        && requestId == incoming().fromUid + '_' + incoming().toUid
+        && incoming().fromUid == request.auth.uid
+        && incoming().toUid != request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/publicProfiles/$(incoming().toUid));
+
+      // Terminal state lock: only recipient can transition pending -> accepted or declined.
+      allow update: if isSignedIn()
+        && isValidId(requestId)
+        && isValidFriendRequest(incoming())
+        && existing().status == 'pending'
+        && existing().toUid == request.auth.uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && incoming().status in ['accepted', 'declined']
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isSignedIn()
+        && isValidId(requestId)
+        && (existing().fromUid == request.auth.uid || existing().toUid == request.auth.uid);
+    }
+
+    // Persistent Public Server Registry: hosts publish live rooms; players list online public servers only.
+    match /publicServers/{roomCode} {
+      allow get: if isValidRoomCode(roomCode)
+        && (
+          (resource.data.isPublic == true && resource.data.status == 'online')
+          || (isSignedIn() && resource.data.ownerId == request.auth.uid)
+        );
+
+      allow list: if resource.data.isPublic == true && resource.data.status == 'online';
+
+      allow create: if isSignedIn()
+        && isValidRoomCode(roomCode)
+        && isValidPublicServer(incoming())
+        && incoming().roomCode == roomCode
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidRoomCode(roomCode)
+        && isValidPublicServer(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().roomCode == existing().roomCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isSignedIn()
+        && isValidRoomCode(roomCode)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

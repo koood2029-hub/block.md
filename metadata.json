@@ -1,0 +1,6 @@
+{
+  "name": "Build X",
+  "description": "Multiplayer voxel survival game with Meta Quest WebXR VR support and room relay server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
