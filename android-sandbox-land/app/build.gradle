@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+def verCode = project.hasProperty('appVersionCode') ? project.property('appVersionCode').toInteger() : 200
+def verName = project.hasProperty('appVersionName') ? project.property('appVersionName').toString() : '2.0.0'
+
+android {
+    namespace 'com.sandboxland.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.sandboxland.game'
+        minSdk 24
+        targetSdk 34
+        versionCode verCode
+        versionName verName
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            // Uses debug keystore when no custom release keystore is supplied in CI
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

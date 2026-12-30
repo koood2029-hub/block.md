@@ -2,30 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Build X</title>
-<meta name="description" content="Build X is a colorful low-poly voxel survival game. Mine, craft tools and armor, explore caves and run ore-mining machines, with hearts, day and night, three world slots, and built-in gameplay recording.">
+<title>Sandbox Land</title>
+<meta name="description" content="Sandbox Land is a vibrant 3D voxel survival and building game with flowing water, atmospheric skies, upgraded 3D mobs and bosses, multiplayer worlds, machines, and a full Marketplace.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 :root{
-  --bg-glass:rgba(12,18,30,0.78);
-  --bg-glass-strong:rgba(10,15,26,0.92);
-  --bg-card:rgba(255,255,255,0.06);
-  --bg-card-hover:rgba(255,255,255,0.11);
-  --border:rgba(255,255,255,0.14);
-  --border-hi:rgba(255,214,102,0.75);
-  --accent:#ffcf4a;
-  --accent-top:#ffe485;
-  --accent-deep:#b87e12;
-  --accent-ink:#312000;
-  --green:#52d16a;
-  --green-deep:#277c38;
-  --red:#ff5268;
-  --red-deep:#9e1f30;
-  --blue:#56a8ff;
-  --blue-deep:#245a9e;
-  --text:#f4f7fb;
-  --muted:#a9b8cf;
-  --shadow:0 14px 36px rgba(0,0,0,0.45);
+  --bg-glass:rgba(10,14,24,0.8);
+  --bg-glass-strong:rgba(9,13,22,0.94);
+  --bg-card:rgba(255,255,255,0.045);
+  --bg-card-hover:rgba(255,255,255,0.085);
+  --border:rgba(255,255,255,0.12);
+  --border-hi:rgba(255,190,59,0.72);
+  --accent:#ffbe3b;
+  --accent-top:#ffdb7a;
+  --accent-deep:#b06d0c;
+  --accent-ink:#261600;
+  --green:#34d399;
+  --green-deep:#0f7653;
+  --red:#f43f5e;
+  --red-deep:#9f1239;
+  --blue:#38bdf8;
+  --blue-deep:#0369a1;
+  --text:#f5f7fb;
+  --muted:#9aa9c1;
+  --shadow:0 18px 44px rgba(0,0,0,0.52);
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px);
@@ -34,7 +34,7 @@
   --tc-opacity:0.78;
 }
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;width:100%;overflow:hidden;background:#0e1726;color:var(--text);font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+html,body{height:100%;width:100%;overflow:hidden;background:#090d16;color:var(--text);font:600 14px/1.38 "Plus Jakarta Sans","Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;font-feature-settings:"cv02","cv03","cv04"}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 
 /* Buttons & Inputs */
@@ -54,7 +54,7 @@ button{
 }
 button:hover:not(:disabled){filter:brightness(1.06)}
 button:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;box-shadow:0 2px 6px rgba(0,0,0,0.28)}
-button:disabled{opacity:.38;cursor:not-allowed}
+button:disabled{opacity:.52;cursor:not-allowed}
 button.sec{
   background:rgba(255,255,255,0.1);
   color:var(--text);
@@ -137,7 +137,7 @@ input[type="range"]{accent-color:var(--accent);cursor:pointer;width:160px}
 #menu{
   display:flex;
   overflow-y:auto;
-  background:linear-gradient(180deg,rgba(8,15,28,0.42) 0%,rgba(8,15,28,0.18) 42%,rgba(8,15,28,0.76) 100%);
+  background:radial-gradient(ellipse at 50% 34%,rgba(255,190,59,0.08) 0%,rgba(8,12,24,0.22) 44%,rgba(6,10,19,0.82) 100%);
   backdrop-filter:blur(1.5px);
   -webkit-backdrop-filter:blur(1.5px);
 }
@@ -145,38 +145,38 @@ input[type="range"]{accent-color:var(--accent);cursor:pointer;width:160px}
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:8px;
-  margin-bottom:8px;
+  gap:10px;
+  margin-bottom:10px;
   text-align:center;
 }
 .crest{
-  width:56px;
-  height:56px;
-  filter:drop-shadow(0 8px 18px rgba(0,0,0,0.45));
-  animation:floatBob 3.6s ease-in-out infinite;
+  width:64px;
+  height:64px;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,0.58));
+  animation:floatBob 3.8s ease-in-out infinite;
 }
 @keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .logo{
-  font-size:clamp(54px,13vw,108px);
-  font-weight:950;
-  letter-spacing:-0.03em;
-  line-height:0.95;
-  color:#fff0b3;
-  -webkit-text-stroke:3px #4b280b;
+  font-size:clamp(46px,11vw,94px);
+  font-weight:900;
+  letter-spacing:-0.035em;
+  line-height:0.94;
+  color:#fff6d6;
+  -webkit-text-stroke:2.5px #3d2107;
   paint-order:stroke fill;
   text-shadow:
-    0 3px 0 #d98d24,
-    0 6px 0 #a35913,
-    0 9px 0 #6b3509,
-    0 18px 34px rgba(0,0,0,0.62);
+    0 3px 0 #e09622,
+    0 6px 0 #a3570e,
+    0 10px 0 #5b2b06,
+    0 22px 42px rgba(0,0,0,0.68);
 }
 .tagline{
-  font-size:13px;
+  font-size:12px;
   font-weight:700;
-  letter-spacing:0.16em;
+  letter-spacing:0.19em;
   text-transform:uppercase;
-  color:#e8eef8;
-  text-shadow:0 2px 6px rgba(0,0,0,0.7);
+  color:#eef3fb;
+  text-shadow:0 2px 10px rgba(0,0,0,0.88);
   opacity:.92;
 }
 .menu-actions{
@@ -203,6 +203,15 @@ input[type="range"]{accent-color:var(--accent);cursor:pointer;width:160px}
 }
 .menu-subrow button{flex:1;padding:11px 10px;font-size:13px;min-width:0}
 .menu-subrow button.more-btn{flex:0 0 46px;padding:11px 0;font-size:18px;letter-spacing:1px}
+#menu button.sec{
+  background:rgba(10,16,28,0.72);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-color:rgba(255,255,255,0.22);
+  border-bottom-color:rgba(0,0,0,0.58);
+  box-shadow:0 6px 18px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.14);
+}
+#menu button.sec:hover:not(:disabled){background:rgba(18,28,48,0.82)}
 .menu-more-box{
   display:none;
   width:100%;
@@ -267,27 +276,28 @@ input[type="range"]{accent-color:var(--accent);cursor:pointer;width:160px}
   max-width:440px;
   text-align:center;
   font-size:12px;
-  color:#d9e4f5;
-  text-shadow:0 1px 4px rgba(0,0,0,0.85);
-  opacity:.88;
+  font-weight:600;
+  color:#f1f5f9;
+  text-shadow:0 1px 3px rgba(0,0,0,0.96),0 0 12px rgba(0,0,0,0.88);
+  opacity:.95;
   margin-top:6px;
 }
 
 /* Modal Card (strict viewport containment + dedicated internal scroll) */
 .modal-card{
-  width:min(100%,880px);
+  width:min(100%,920px);
   max-height:calc(100dvh - 28px - var(--safe-t) - var(--safe-b));
-  background:#0d1524;
-  border:1px solid rgba(255,255,255,0.18);
-  border-radius:20px;
+  background:linear-gradient(180deg,rgba(14,20,34,0.96),rgba(9,13,22,0.98));
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:18px;
   padding:18px 20px;
-  box-shadow:0 24px 64px rgba(0,0,0,0.72);
+  box-shadow:0 28px 72px rgba(0,0,0,0.76),inset 0 1px 0 rgba(255,255,255,0.08);
   display:flex;
   flex-direction:column;
   gap:12px;
   overflow:hidden;
 }
-.modal-card.narrow{width:min(100%,520px)}
+.modal-card.narrow{width:min(100%,640px)}
 .modal-head{
   flex-shrink:0;
   display:flex;
@@ -537,6 +547,7 @@ input[type="range"]{accent-color:var(--accent);cursor:pointer;width:160px}
   z-index:35;
 }
 #msg.on{opacity:1}
+body.boss-on #msg{top:calc(114px + var(--safe-t))}
 
 /* Held item name fade above hotbar */
 #heldLabel{
@@ -673,13 +684,14 @@ button.slot.sel{
   font-size:20px;
 }
 
-/* First-person Arm & Held Item */
+/* First-person Arm & Held Item (2D-but-3D-ish depth bevel & perspective) */
 #armWrap{
   position:fixed;
   right:7%;
   bottom:-26px;
-  width:72px;
-  height:185px;
+  width:76px;
+  height:188px;
+  perspective:420px;
   transform-origin:bottom center;
   pointer-events:none;
   z-index:5;
@@ -689,19 +701,20 @@ button.slot.sel{
   width:54px;
   height:175px;
   border-radius:10px;
-  transform:rotate(-20deg);
-  border:2px solid rgba(0,0,0,0.32);
-  box-shadow:inset 4px 0 0 rgba(255,255,255,0.18),inset -6px 0 0 rgba(0,0,0,0.18),0 8px 20px rgba(0,0,0,0.35);
+  transform:rotate(-20deg) rotateY(-12deg);
+  border:2px solid rgba(0,0,0,0.38);
+  box-shadow:inset 4px 0 0 rgba(255,255,255,0.22),inset -7px 0 0 rgba(0,0,0,0.24),6px 10px 0 rgba(12,16,24,0.38),0 14px 28px rgba(0,0,0,0.42);
   position:relative;
 }
 #held{
   position:absolute;
-  top:-40px;
-  left:-20px;
-  width:78px;
-  height:78px;
+  top:-38px;
+  left:-16px;
+  width:84px;
+  height:84px;
   image-rendering:pixelated;
-  filter:drop-shadow(0 6px 10px rgba(0,0,0,0.4));
+  transform:perspective(280px) rotateY(-14deg) rotateX(8deg) translateZ(6px);
+  filter:drop-shadow(3px 4px 0 rgba(14,18,28,0.68)) drop-shadow(0 12px 18px rgba(0,0,0,0.46));
 }
 
 /* Mobile Touch Controls — ergonomic, translucent & compact for small phones (Samsung A16 5G) */
@@ -1211,44 +1224,96 @@ body.perf-lite .crest{animation:none}
 .ntag{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 9px;border-radius:10px}
 .ntag-org{font-size:9px;font-weight:900;color:#ffcf4a;letter-spacing:.03em;text-transform:uppercase}
 
-/* Dingus Incorporated Shop */
+/* Sandbox Land Marketplace */
 .coin-pill{
   display:inline-flex;align-items:center;gap:5px;
-  background:rgba(255,207,74,0.18);
-  border:1px solid rgba(255,207,74,0.55);
-  color:#ffe68a;font-weight:900;font-size:13px;
-  padding:5px 11px;border-radius:999px;
+  background:rgba(255,190,59,0.14);
+  border:1px solid rgba(255,190,59,0.5);
+  color:#ffe394;font-weight:800;font-size:13px;
+  font-variant-numeric:tabular-nums;
+  padding:5px 12px;border-radius:999px;
 }
+.shop-toolbar{display:flex;flex-direction:column;gap:8px}
+.shop-search{
+  width:100%;
+  background:rgba(0,0,0,0.38);
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:11px;
+  padding:9px 13px;
+  font-size:13px;
+  color:var(--text);
+  outline:none;
+}
+.shop-search:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,190,59,0.22)}
+.shop-featured{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 15px;border-radius:14px;
+  background:linear-gradient(125deg,rgba(255,190,59,0.16),rgba(244,63,94,0.12) 55%,rgba(14,20,34,0.75));
+  border:1px solid rgba(255,190,59,0.42);
+}
+.shop-featured-icon{
+  width:52px;height:52px;border-radius:12px;flex-shrink:0;
+  background:rgba(0,0,0,0.35);border:1px solid rgba(255,214,102,0.55);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  box-shadow:0 8px 20px rgba(0,0,0,0.35);
+}
+.shop-featured-icon img{width:40px;height:40px;image-rendering:pixelated}
+.shop-featured-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.shop-featured-kicker{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd87a}
+.shop-featured-copy b{font-size:15px;font-weight:900;color:#fff}
+.shop-featured-copy small{font-size:11.5px;color:#cbd7ea;line-height:1.3}
+.shop-featured .merch-buy{color:#231400;text-shadow:none;padding:9px 14px;font-size:12px}
+@media(max-width:520px){.shop-featured{flex-wrap:wrap}.shop-featured .merch-buy{width:100%}}
 .shop-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
-@media(max-width:520px){.shop-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.shop-grid{grid-template-columns:1fr}}
 .merch-card{
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.11);
   border-radius:13px;
   padding:11px;
   display:flex;
-  gap:10px;
+  gap:11px;
   align-items:center;
+  transition:border-color .15s ease,background .15s ease,transform .12s ease;
 }
+.merch-card:hover{background:rgba(255,255,255,0.075);border-color:rgba(255,255,255,0.22);transform:translateY(-1px)}
 .merch-card.owned{
-  border-color:rgba(114,232,135,0.55);
-  background:linear-gradient(135deg,rgba(82,209,106,0.14),rgba(16,24,42,0.55));
+  border-color:rgba(52,211,153,0.48);
+  background:linear-gradient(135deg,rgba(52,211,153,0.12),rgba(13,19,32,0.58));
 }
-.merch-card img,.pack-swatch{width:44px;height:44px;image-rendering:pixelated;flex-shrink:0;border-radius:8px;border:1px solid rgba(255,255,255,0.16)}
-.pack-swatch{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.merch-icon-box{
+  width:48px;height:48px;flex-shrink:0;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.34);
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1),0 4px 10px rgba(0,0,0,0.28);
+}
+.merch-card.tier-rare .merch-icon-box{border-color:rgba(56,189,248,0.55);background:linear-gradient(145deg,rgba(56,189,248,0.18),rgba(8,14,26,0.7))}
+.merch-card.tier-epic .merch-icon-box{border-color:rgba(192,132,252,0.6);background:linear-gradient(145deg,rgba(168,85,247,0.22),rgba(12,10,28,0.72))}
+.merch-card.tier-legendary .merch-icon-box{border-color:rgba(255,190,59,0.68);background:linear-gradient(145deg,rgba(255,190,59,0.24),rgba(24,16,8,0.72))}
+.merch-card.tier-mythic .merch-icon-box{border-color:rgba(244,63,94,0.72);background:linear-gradient(145deg,rgba(244,63,94,0.26),rgba(28,8,16,0.76))}
+.merch-card img,.pack-swatch{width:38px;height:38px;image-rendering:pixelated;flex-shrink:0;border-radius:8px}
+.pack-swatch{width:46px;height:46px;border:1px solid rgba(255,255,255,0.18);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;flex-shrink:0}
 .pack-swatch i{display:block;width:100%;height:100%}
 .merch-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.merch-info b{font-size:13px;font-weight:900}
-.merch-info small{font-size:11px;color:var(--muted);font-weight:600;line-height:1.25}
-.merch-buy{padding:7px 10px;font-size:11px;white-space:nowrap}
+.merch-info b{font-size:13.5px;font-weight:800;color:#f8fafc;line-height:1.2}
+.merch-meta{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#b8c7de;line-height:1.25}
+.merch-meta.t-rare{color:#7dd3fc}
+.merch-meta.t-epic{color:#d8b4fe}
+.merch-meta.t-legendary{color:#ffd87a}
+.merch-meta.t-mythic{color:#fda4af}
+.merch-info small{font-size:11px;color:var(--muted);font-weight:500;line-height:1.28}
+.merch-buy{padding:7px 11px;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:36px}
+.shop-empty{grid-column:1/-1;text-align:center;padding:22px 12px;color:var(--muted);font-size:13px}
 .shop-tabs,.acc-tabs,.tpl-toggle,.device-grid{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.shop-tabs .chip{white-space:nowrap}
 .device-grid .chip{flex:1;min-width:74px;justify-content:center;font-size:12px;padding:7px 8px}
-.tpl-toggle .chip{flex:1;min-width:78px;justify-content:center;font-size:11px;padding:6px 8px}
-.owned-pill{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(114,232,135,0.18);color:#8df09f;border:1px solid rgba(114,232,135,0.45)}
+.tpl-toggle .chip{flex:1 1 auto;min-width:0;justify-content:center;font-size:11px;padding:6px 10px;white-space:nowrap}
+.owned-pill{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(52,211,153,0.18);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45)}
 
 /* Burning / Fire Screen Overlay */
 #fireVig{
@@ -1305,7 +1370,7 @@ body.dev-steamdeck .deck-hint{display:block}
 #bossBar{
   position:fixed;
   left:50%;
-  top:calc(12px + var(--safe-t));
+  top:calc(54px + var(--safe-t));
   transform:translateX(-50%);
   width:min(88vw,380px);
   display:none;
@@ -1430,7 +1495,7 @@ body.dev-steamdeck .deck-hint{display:block}
       <button id="skillsHudBtn" class="icon-btn" title="Machine Skills (Tiers 1-8)" aria-label="Machine Skills">⭐</button>
       <button id="phoneHudBtn" class="icon-btn" title="Dingle Phone (Teleport &amp; Stats)" aria-label="Dingle Phone">📱</button>
       <button id="borderHudBtn" class="icon-btn" title="Teleport to World Border" aria-label="Teleport to World Border">🏁</button>
-      <button id="shopHudBtn" class="icon-btn" title="Dingle's Marketplace (B)" aria-label="Dingle's Marketplace">🛒</button>
+      <button id="shopHudBtn" class="icon-btn" title="Sandbox Land Marketplace (B)" aria-label="Sandbox Land Marketplace">🛒</button>
       <button id="modHudBtn" class="icon-btn" title="JS Terminal (M)" aria-label="JS Terminal">⌨</button>
       <button id="vrHudBtn" class="icon-btn" title="Enter VR (Meta Quest)" aria-label="Enter VR"><span class="hud-cam-txt" id="vrHudTxt">VR</span></button>
       <button id="camBtn" class="icon-btn" title="Camera View (V)" aria-label="Switch Camera View"><span class="hud-cam-txt" id="camBtnTxt">1P</span></button>
@@ -1504,14 +1569,15 @@ body.dev-steamdeck .deck-hint{display:block}
 <div id="menu" class="panel">
   <div class="title-wrap">
     <svg class="crest" viewBox="0 0 64 64">
-      <polygon points="32,4 58,18 32,32 6,18" fill="#63d14d" stroke="#2d1b0a" stroke-width="2.5" stroke-linejoin="round"/>
-      <polygon points="6,18 32,32 32,60 6,46" fill="#9c6638" stroke="#2d1b0a" stroke-width="2.5" stroke-linejoin="round"/>
-      <polygon points="58,18 32,32 32,60 58,46" fill="#704726" stroke="#2d1b0a" stroke-width="2.5" stroke-linejoin="round"/>
-      <polygon points="6,18 32,32 32,40 6,26" fill="#4ea83c" opacity="0.9"/>
-      <polygon points="58,18 32,32 32,40 58,26" fill="#3d862e" opacity="0.9"/>
+      <polygon points="32,4 58,18 32,32 6,18" fill="#63d856" stroke="#231607" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="6,18 32,32 32,60 6,46" fill="#2c92e8" stroke="#231607" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="58,18 32,32 32,60 58,46" fill="#9c6638" stroke="#231607" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="6,18 32,32 32,40 6,26" fill="#46bd3e" opacity="0.95"/>
+      <polygon points="58,18 32,32 32,40 58,26" fill="#3a9d33" opacity="0.95"/>
+      <polygon points="32,12 42,18 32,24 22,18" fill="#ffe688" opacity="0.72"/>
     </svg>
-    <h1 class="logo">Dingle Craft</h1>
-    <div class="tagline">Survival, One Block &amp; Skyblock</div>
+    <h1 class="logo">Sandbox Land</h1>
+    <div class="tagline">3D Voxel World · Vibrant Visuals · Survival &amp; Arena</div>
   </div>
   <div class="menu-actions">
     <button id="play" class="primary-play">Play</button>
@@ -1621,13 +1687,13 @@ body.dev-steamdeck .deck-hint{display:block}
   </div>
 </div>
 
-<!-- Dingle's Marketplace -->
+<!-- Sandbox Land Marketplace -->
 <div id="shop" class="panel scroll-top">
-  <div class="modal-card narrow">
+  <div class="modal-card">
     <div class="modal-head">
       <div>
-        <h2>Dingle's Marketplace</h2>
-        <div class="modal-sub">Skins, Texture Packs &amp; Gear · Earn Credits via Mobs &amp; Angel Boss (+6,000)</div>
+        <h2>Sandbox Land Marketplace</h2>
+        <div class="modal-sub">Gear, Weapons, Feasts, Bots, Capes, Skins &amp; Visual Packs · Boss Bounty +6,000 Credits</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
         <span class="coin-pill">🪙 <span id="shopCoins">0</span></span>
@@ -1635,15 +1701,19 @@ body.dev-steamdeck .deck-hint{display:block}
       </div>
     </div>
     <div class="modal-scroll">
-      <div class="shop-tabs">
-        <button id="shopTabItems" class="chip active">Weapons &amp; Gear</button>
-        <button id="shopTabFood" class="chip">🍎 Food</button>
-        <button id="shopTabBots" class="chip">🤖 Player Bots</button>
-        <button id="shopTabCapes" class="chip">Capes</button>
-        <button id="shopTabSkins" class="chip">Skins</button>
-        <button id="shopTabPacks" class="chip">Texture Packs</button>
+      <div id="shopFeatured" class="shop-featured"></div>
+      <div class="shop-toolbar">
+        <input id="shopSearch" class="shop-search" type="search" placeholder="Search gear, food, bots, capes, skins…" autocomplete="off">
+        <div class="shop-tabs">
+          <button id="shopTabItems" class="chip active">Weapons &amp; Gear</button>
+          <button id="shopTabFood" class="chip">Feast &amp; Seeds</button>
+          <button id="shopTabBots" class="chip">Player Bots</button>
+          <button id="shopTabCapes" class="chip">Capes</button>
+          <button id="shopTabSkins" class="chip">Skins</button>
+          <button id="shopTabPacks" class="chip">Visual Packs</button>
+        </div>
       </div>
-      <div class="modal-sub" id="shopHint">Defeat mobs &amp; Archangel Spartos to earn Dingle Credits · 5%–10% Marketplace tax applies evenly to every purchase.</div>
+      <div class="modal-sub" id="shopHint">Defeat mobs &amp; Archangel Spartos to earn Credits · 5%–10% Marketplace tax applies evenly to every purchase.</div>
       <div class="shop-grid" id="shopGrid"></div>
     </div>
   </div>
@@ -1664,7 +1734,7 @@ body.dev-steamdeck .deck-hint{display:block}
       <div class="acc-head">
         <img id="accEntryAvatar" class="acc-avatar" alt="Avatar">
         <div class="acc-meta">
-          <b id="accEntryTitle">Welcome to Dingle Craft</b>
+          <b id="accEntryTitle">Welcome to Sandbox Land</b>
           <small>Sign in with Google to sync coins, skins &amp; friends globally, or continue as Guest.</small>
         </div>
       </div>
@@ -1820,7 +1890,7 @@ body.dev-steamdeck .deck-hint{display:block}
         <button id="pauseGuideBtn" class="sec">📖 Technology Guidebook</button>
         <button id="pauseSkillsBtn" class="sec">⭐ Skills &amp; Machine Tiers (1–8)</button>
         <button id="pausePhoneBtn" class="sec">📱 Dingle Phone (Warp &amp; Stats)</button>
-        <button id="pauseShopBtn" class="sec">Dingle's Marketplace (B)</button>
+        <button id="pauseShopBtn" class="sec">Marketplace (B)</button>
         <button id="pauseModBtn" class="sec">⌨ JS Terminal (M)</button>
         <button id="pauseBorderBtn" class="sec">🏁 Teleport to World Border</button>
         <button id="pausePvpBtn" class="sec">⚔ PvP Combat: <span id="pausePvpTxt">OFF</span></button>
@@ -2198,7 +2268,7 @@ let cfg={
     username:"Builder",
     avatarUrl:"preset:knight",
     description:"",
-    aboutMe:"Surviving in Dingle Craft!"
+    aboutMe:"Exploring Sandbox Land!"
   },
   touchMode:"auto",
   tcScale:0.9,
@@ -2249,7 +2319,7 @@ cfg.pvpManual=!!cfg.pvpManual;
 if(!cfg.activePack)cfg.activePack="default";
 if(!["auto","pc","mobile","steamdeck","vr"].includes(cfg.device))cfg.device="auto";
 if(!cfg.guestProfile||typeof cfg.guestProfile!=="object"){
-  cfg.guestProfile={username:cfg.playerName||"Builder",avatarUrl:"preset:knight",description:"",aboutMe:"Surviving in Dingle Craft!"};
+  cfg.guestProfile={username:cfg.playerName||"Builder",avatarUrl:"preset:knight",description:"",aboutMe:"Exploring Sandbox Land!"};
 }
 cfg.dist=Math.min(9,Math.max(1,Number(cfg.dist)||4));
 if(!["auto","on","off"].includes(cfg.touchMode))cfg.touchMode="auto";
@@ -2853,12 +2923,12 @@ function paint(i){const t=document.createElement("canvas");t.width=t.height=32;c
 const pk=cfg.activePack||"default";
 for(let y=0;y<32;y++)for(let x=0;x<32;x++){let c=hex,al=255,k=(vn(x,y,8,i)-.5)*.22+(vn(x,y,2,i+7)-.5)*.2+(hash(x,y,i)-.5)*.1;const r=hash(x,y,i+3);
 if(i==255)k=0;
-else if(i==1){c=pk==="default"?(r<.5?"5aba45":"72cc52"):hex;k+=(vn(x,y*3%32,2,5)-.5)*.3}
-else if(i==200){const edge=6+vn(x,0,4,9)*7;c=y<edge?packHex(1,"grass","5fc24a"):packHex(2,"dirt","9a6438");if(y>=edge&&y<edge+2)k-=.3}
+else if(i==1){c=pk==="default"?(r<.45?"4ec244":r<.82?"63d14f":"74db59"):hex;k+=(vn(x,y*3%32,2,5)-.5)*.26}
+else if(i==200){const edge=6+vn(x,0,4,9)*7;c=y<edge?packHex(1,"grass","57cb4a"):packHex(2,"dirt","966035");if(y>=edge&&y<edge+2)k-=.26}
 else if(i==2){if(vn(x,y,4,31)>.72)k+=.22}
 else if(i>=201&&i<=204){const logId=i===204?ANGEL_LOG_ID:(i-194);const q=Math.hypot(x-15.5,y-15.5);c=q>13?packHex(logId,"log",B[logId][1]):packHex(i===204?ANGEL_PLANKS_ID:12,"planks",B[i===204?ANGEL_PLANKS_ID:12][1]);if(q<=13&&q%3.5<1)k-=.25}
 else if((i>=7&&i<=9)||i===ANGEL_LOG_ID){k+=(vn(x,0,2,i)-.5)*.6;if(i==8&&vn(x,y*4%32,4,12)>.7)c="3b342c";if(i===ANGEL_LOG_ID&&vn(x,y*3%32,4,19)>.74)c="ffd875"}
-else if(i==10||i==11||i===ANGEL_LEAVES_ID){const q=vn(x,y,4,i+20);k+=q>.55?.22:q<.35?-.4:0;if(i===ANGEL_LEAVES_ID&&q>.7)c="fff3c4"}
+else if(i==10||i==11||i===ANGEL_LEAVES_ID){const q=vn(x,y,4,i+20);k+=q>.55?.24:q<.35?-.38:0;if(i===ANGEL_LEAVES_ID&&q>.7)c="fff3c4"}
 else if(p==3||i==13||i==205){const row=y/8|0;k+=(vn(x,y*4%32,8,row)-.5)*.3+(hash(row,1,i)-.5)*.2;if(y%8==0||x==(row*13+5)%32)k-=.4;if(y%8==1)k+=.12;
 if(i==205&&(x%10<2||y%10<2))k-=.3;if(i==13&&y>9&&y<22&&(x>5&&x<9||x>20&&x<27&&y<15))c="c9ced6"}
 else if(p==1){const row=y/8|0,xx=(x+row%2*8)%32;k+=(hash(xx/16|0,row,i)-.5)*.25;if(y%8==0||xx%16==0){c=name==="cobblestone"?"494d54":"d8d0c4";k*=.4}else if(y%8==1)k+=.18;else if(y%8==7)k-=.2}
@@ -2867,10 +2937,10 @@ else if(p==4){k+=Math.sin(x*.8)*.2;if(y<3||y>28)k=y%3?.2:-.3}
 else if(p==5){k*=1.3;const q=vn(x,y,4,i+40);if(q>.66){c=hex;k=q>.8?.45:r<.2?.2:-.05}else{c=pk==="medieval"?"746e64":"868d97";if(q>.6)k-=.3}}
 else if(p==6){const e=x<2||y<2||x>29||y>29;k=e?.5:(x+y>16&&x+y<22||x+y==26)?.45:k*.3}
 else if(p==7)k=k*.5+((x>>1)+(y>>1)&1?.08:-.08);
-else if(i==6)k=Math.sin((x+vn(x,y,8,3)*16)*.393+y*.785)*.1+(r<.02?.35:0);
-else if(i==3||i==20){const q=vn(x,y,8,50);k+=Math.abs(q-.5)<.035?-.3:0;if(i==20)k*=3}
-else if(i==4||i==5)k*=.45;
-if(name=="lava"){const q=vn(x,y,6,99)+Math.sin(x*.35+y*.25)*.18;c=q>.68?"fff07a":q>.42?"ff8a18":"d92b10";k=q>.68?.35:(r-.5)*.12}
+else if(i==6){const w1=Math.sin((x+vn(x,y,8,3)*14)*.393+y*.393),w2=Math.cos((y-vn(x,y,6,11)*10)*.393-x*.196);c=pk==="default"?((w1+w2)>.95?"5cc2ff":(w1+w2)<-.85?"1e72c8":"2894ea"):hex;k=(w1+w2)*.07+(r<.03?.28:0)}
+else if(i==3||i==20){const q=vn(x,y,8,50);k+=Math.abs(q-.5)<.035?-.32:(q>.74?.12:0);if(i==20)k*=3}
+else if(i==4||i==5)k*=.42;
+if(name=="lava"){const q=vn(x,y,6,99)+Math.sin(x*.35+y*.25)*.22;c=q>.66?"fff382":q>.40?"ff7c14":"c8230c";k=q>.66?.38:(r-.5)*.14}
 if(name=="lucky block"){
   const e=Math.min(x,y,31-x,31-y);
   if(e<2)c="b8730d";
@@ -3038,27 +3108,151 @@ function sh(t,s){
   return o;
 }
 
-/* Sky gradient rendered in WebGL so canvas.captureStream() captures real sky */
-let skyPg=null,sBuf=null,sLocP=-1,sTop=null,sHor=null,sHz=null;
-/* Main voxel program (with chunk-local floating-origin offset for 5M x 5M precision!) */
-let pg=null,um=null,ue=null,uf=null,uk=null,ul=null,ut=null,uoff=null,aP=-1,aC=-1,aA=-1,aU=-1;
+/* Vibrant Sky Shader (atmospheric scattering gradient, sun corona, twinkling stars & Angel's Realm radiance) */
+let skyPg=null,sBuf=null,sLocP=-1,sTop=null,sHor=null,sHz=null,sTime=null,sLight=null,sDusk=null,sAngel=null,sSunPos=null;
+/* Main voxel program (Vibrant Visuals lighting, animated water/lava/foliage, floating-origin precision) */
+let pg=null,um=null,ue=null,uf=null,uk=null,ul=null,ut=null,uoff=null,uOrig=null,uDusk=null,uAngel=null,aP=-1,aC=-1,aA=-1,aU=-1;
 let atlasTex=null;
 function initMainGL(){
   if(!gl||glLost)return false;
   skyPg=gl.createProgram();
   gl.attachShader(skyPg,sh(35633,"attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.9999,1.);}"));
-  gl.attachShader(skyPg,sh(35632,"precision mediump float;varying vec2 v;uniform vec3 topC,horC;uniform float hz;void main(){float t=smoothstep(hz-0.55,hz+0.12,v.y);vec3 c=mix(horC,topC,t);gl_FragColor=vec4(c,1.);}"));
+  gl.attachShader(skyPg,sh(35632,
+    "precision mediump float;"+
+    "varying vec2 v;"+
+    "uniform vec3 topC,horC;"+
+    "uniform float hz,uTime,uLight,uDusk,uAngel;"+
+    "uniform vec2 uSunPos;"+
+    "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}"+
+    "void main(){"+
+      "float h=v.y-hz;"+
+      "float t=smoothstep(-0.32,0.58,h);"+
+      "vec3 c=mix(horC,topC,pow(t,0.78));"+
+      // Warm horizon scattering glow & golden Angel haze
+      "float band=exp(-abs(h)*7.5);"+
+      "vec3 hazeCol=mix(vec3(0.86,0.93,1.0),vec3(1.0,0.62,0.32),uDusk*0.85);"+
+      "hazeCol=mix(hazeCol,vec3(1.0,0.93,0.72),uAngel*0.6);"+
+      "c+=hazeCol*band*(0.16+0.26*uDusk+0.22*uAngel);"+
+      // Soft high-altitude wispy sky streaks
+      "if(h>0.03){"+
+        "float ws=sin(v.x*16.0+uTime*0.045+sin(v.y*12.0))*0.5+0.5;"+
+        "float wmask=smoothstep(0.03,0.22,h)*(1.0-smoothstep(0.28,0.68,h))*ws*ws;"+
+        "c=mix(c,hazeCol*1.08,wmask*(0.06+0.06*uLight+0.08*uAngel));"+
+      "}"+
+      // Twinkling starfield at night
+      "float nightAmt=clamp(1.0-uLight*1.85,0.0,1.0)*(1.0-uAngel);"+
+      "if(nightAmt>0.01&&h>0.02){"+
+        "vec2 sg=floor(v*vec2(128.0,72.0));"+
+        "float sr=h21(sg);"+
+        "if(sr>0.986){"+
+          "float tw=0.55+0.45*sin(uTime*(1.8+sr*4.0)+sr*90.0);"+
+          "float sm=smoothstep(0.02,0.2,h);"+
+          "c+=mix(vec3(0.82,0.9,1.0),vec3(1.0,0.92,0.72),fract(sr*31.7))*tw*nightAmt*sm*0.9;"+
+        "}"+
+      "}"+
+      // Soft atmospheric sun corona halo
+      "vec2 sd=(v-uSunPos)*vec2(1.5,1.0);"+
+      "float sl=length(sd);"+
+      "float sunVis=clamp(uLight*1.15+uDusk*0.5+uAngel*0.65,0.0,1.0);"+
+      "vec3 sunCol=mix(vec3(1.0,0.95,0.78),vec3(1.0,0.64,0.34),uDusk*0.8);"+
+      "c+=sunCol*(exp(-sl*5.8)*0.34+exp(-sl*18.0)*0.42)*sunVis;"+
+      "gl_FragColor=vec4(clamp(c,0.0,1.0),1.);"+
+    "}"
+  ));
   gl.linkProgram(skyPg);
   sBuf=gl.createBuffer();gl.bindBuffer(34962,sBuf);gl.bufferData(34962,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),35044);
   sLocP=gl.getAttribLocation(skyPg,"p");
   sTop=gl.getUniformLocation(skyPg,"topC");sHor=gl.getUniformLocation(skyPg,"horC");sHz=gl.getUniformLocation(skyPg,"hz");
+  sTime=gl.getUniformLocation(skyPg,"uTime");sLight=gl.getUniformLocation(skyPg,"uLight");sDusk=gl.getUniformLocation(skyPg,"uDusk");
+  sAngel=gl.getUniformLocation(skyPg,"uAngel");sSunPos=gl.getUniformLocation(skyPg,"uSunPos");
 
   pg=gl.createProgram();
-  gl.attachShader(pg,sh(35633,"attribute vec3 p,c;attribute float a;attribute vec2 uv;uniform mat4 m;uniform vec3 e;uniform vec2 off;uniform float t;varying vec3 v;varying vec2 x;varying float d,q;void main(){vec3 s=vec3(p.x+off.x,p.y,p.z+off.y);if(mod(a,16.)==9.)s.y+=sin(t*2.+s.x+s.z*.7)*.07-.1;gl_Position=m*vec4(s,1.);v=c;x=uv+(mod(a,16.)==9.?vec2(sin(t*.7)*.0004,0.):vec2(0.));q=a;d=distance(s.xz,e.xz);}"));
-  gl.attachShader(pg,sh(35632,"precision mediump float;uniform float f,l;uniform vec3 k;uniform sampler2D s;varying vec3 v;varying vec2 x;varying float d,q;void main(){vec4 T=texture2D(s,x);if(T.a<.5)discard;vec3 c=v.r>1.5?v-2.:v;c*=T.rgb;if(v.r<=1.5)c*=q>15.5?vec3(.6,.56,.52):mix(vec3(.28,.34,.6),vec3(1.12,1.06,.96),l);gl_FragColor=vec4(mix(c,k,smoothstep(f*.6,f,d)),1.);}"));
-  gl.linkProgram(pg);gl.useProgram(pg);gl.enable(gl.DEPTH_TEST);
+  gl.attachShader(pg,sh(35633,
+    "attribute vec3 p,c;attribute float a;attribute vec2 uv;"+
+    "uniform mat4 m;uniform vec3 e;uniform vec2 off,uOrig;uniform mediump float t;"+
+    "varying vec3 v,wp,vp;varying vec2 x;varying float d,q;"+
+    "void main(){"+
+      "vec3 s=vec3(p.x+off.x,p.y,p.z+off.y);"+
+      "vec3 wpos=vec3(s.x+uOrig.x,s.y,s.z+uOrig.y);"+
+      "float mat=mod(a,16.);"+
+      "vec2 uvo=vec2(0.);"+
+      "if(mat>8.5&&mat<9.5){"+
+        // Realistic multi-octave flowing water wave displacement
+        "float w1=sin(t*2.1+wpos.x*0.9+wpos.z*0.55)*0.055;"+
+        "float w2=cos(t*1.6-wpos.x*0.5+wpos.z*1.15)*0.04;"+
+        "float w3=sin(t*3.3+wpos.x*1.8-wpos.z*1.3)*0.018;"+
+        "s.y+=w1+w2+w3-0.08;"+
+        "uvo=vec2(sin(t*0.85+wpos.z*0.4)*0.0018,cos(t*0.7+wpos.x*0.35)*0.0016);"+
+      "}else if(mat>9.5&&mat<10.5){"+
+        // Thick molten lava churn
+        "s.y+=sin(t*1.1+wpos.x*0.7+wpos.z*0.8)*0.045+cos(t*0.85-wpos.x*0.6)*0.025-0.05;"+
+        "uvo=vec2(sin(t*0.45)*0.0015,cos(t*0.4)*0.0012);"+
+      "}else if(mat>10.5&&mat<11.5){"+
+        // Gentle foliage & grass breeze sway
+        "float gust=sin(t*1.6+wpos.x*0.45+wpos.z*0.4)*0.032+sin(t*2.8+wpos.y*1.3)*0.012;"+
+        "s.x+=gust;s.z+=gust*0.65;"+
+      "}"+
+      "gl_Position=m*vec4(s,1.);"+
+      "v=c;wp=wpos;vp=s-e;x=uv+uvo;q=a;d=distance(s.xz,e.xz);"+
+    "}"
+  ));
+  gl.attachShader(pg,sh(35632,
+    "precision mediump float;"+
+    "uniform float f,l,t,uDusk,uAngel;uniform vec3 k;uniform sampler2D s;"+
+    "varying vec3 v,wp,vp;varying vec2 x;varying float d,q;"+
+    "void main(){"+
+      "vec4 T=texture2D(s,x);if(T.a<.5)discard;"+
+      "float mat=mod(q,16.);"+
+      "bool emissive=v.r>1.5;"+
+      "vec3 c=emissive?max(v-2.,vec3(0.0)):v;"+
+      "c*=T.rgb;"+
+      "float isWater=(mat>8.5&&mat<9.5)?1.0:0.0;"+
+      "float isLava=(mat>9.5&&mat<10.5)?1.0:0.0;"+
+      "if(isWater>0.5){"+
+        // Vibrant flowing water caustics, depth tint, sky reflection glint & foam sparkle
+        "float flow1=sin(wp.x*2.4+t*2.2+sin(wp.z*1.7-t*1.4))*0.5+0.5;"+
+        "float flow2=sin(wp.z*2.9-t*1.9+cos(wp.x*2.1+t*1.1))*0.5+0.5;"+
+        "float caust=pow(flow1*flow2,1.65);"+
+        "float foam=smoothstep(0.74,0.94,flow1*0.55+flow2*0.45);"+
+        "float viewTilt=clamp(1.0-abs(normalize(vp).y)*0.92,0.0,1.0);"+
+        "float fresnel=pow(viewTilt,2.2)*0.55+0.14;"+
+        "vec3 deepWater=vec3(0.06,0.42,0.82);"+
+        "vec3 brightWater=vec3(0.20,0.80,0.98);"+
+        "c=mix(c*0.8,mix(deepWater,brightWater,0.32+caust*0.68),0.5);"+
+        "c=mix(c,k*1.18,fresnel*0.5);"+
+        "c+=vec3(0.92,0.98,1.0)*(caust*0.26+foam*0.32)*(0.38+0.72*l);"+
+      "}else if(isLava>0.5){"+
+        // Molten magma pulsing veins & hot core glow
+        "float m1=sin(wp.x*1.9+t*1.3+cos(wp.z*1.5-t*0.9))*0.5+0.5;"+
+        "float m2=cos(wp.z*2.3-t*1.1+sin(wp.x*1.6+t*0.7))*0.5+0.5;"+
+        "float heat=pow(m1*m2,0.9);"+
+        "c=mix(vec3(0.78,0.14,0.04),vec3(1.0,0.88,0.34),heat)*1.18;"+
+        "emissive=true;"+
+      "}"+
+      "if(!emissive){"+
+        // Vibrant Visuals warm sunlit key + cool sky shadow fill + dusk warmth + Angel radiance
+        "vec3 nightFill=vec3(0.26,0.33,0.62);"+
+        "vec3 dayKey=mix(vec3(1.18,1.09,0.97),vec3(1.26,0.84,0.58),uDusk*0.62);"+
+        "dayKey=mix(dayKey,vec3(1.18,1.14,1.02),uAngel*0.55);"+
+        "vec3 shade=q>15.5?vec3(0.66,0.61,0.58):mix(nightFill,dayKey,l);"+
+        "c*=shade;"+
+        // Subtle vibrant filmic saturation lift
+        "float luma=dot(c,vec3(0.299,0.587,0.114));"+
+        "c=mix(vec3(luma),c,1.16);"+
+      "}"+
+      // Filmic soft shoulder so bright gold/sun/lava never clips harshly
+      "c=c/(vec3(1.0)+max(c-vec3(0.88),vec3(0.0))*0.42);"+
+      "float fogAmt=smoothstep(f*.52,f,d);"+
+      "vec3 fogCol=mix(k,mix(vec3(1.0,0.72,0.48),k,0.58),uDusk*0.45);"+
+      "gl_FragColor=vec4(mix(clamp(c,0.0,1.0),fogCol,fogAmt),1.);"+
+    "}"
+  ));
+  gl.linkProgram(pg);
+  if(!gl.getProgramParameter(pg,gl.LINK_STATUS))console.warn("Voxel program link warning:",gl.getProgramInfoLog(pg));
+  gl.useProgram(pg);gl.enable(gl.DEPTH_TEST);
   const U=n=>gl.getUniformLocation(pg,n);
   um=U("m");ue=U("e");uf=U("f");uk=U("k");ul=U("l");ut=U("t");uoff=U("off");
+  uOrig=U("uOrig");uDusk=U("uDusk");uAngel=U("uAngel");
   aP=gl.getAttribLocation(pg,"p");aC=gl.getAttribLocation(pg,"c");aA=gl.getAttribLocation(pg,"a");aU=gl.getAttribLocation(pg,"uv");
   return true;
 }
@@ -3219,14 +3413,15 @@ function mesh(cx,cz){
       const n=(nlx>=0&&nlx<16&&nlz>=0&&nlz<16)?((ny<0)?((dimension==="overworld"&&(worldTemplate==="classic"||worldTemplate==="smp"))?20:0):(ny>=H?0:a[nlx+nlz*16+ny*256])):peek(x+fn0,ny,z+fn2);
       if(n===-1)continue;
       if(n&&(!isFluid(n)||fluid)&&!isSaplingId(n)&&!isCustomModelId(n))continue;
-      let p=fluid?9:0,cr=k,cg=k,cb=k,t=v;if(v==1&&fn1<1)t=fn1<0?2:200;if(v>=7&&v<=9&&fn1)t=194+v;if(v===ANGEL_LOG_ID&&fn1)t=204;if(v==13&&fn1>0)t=205;
+      const isLeafBlock=(v===10||v===11||v===ANGEL_LEAVES_ID);
+      let p=v===LAVA_ID?10:(fluid?9:(isLeafBlock?11:0)),cr=k,cg=k,cb=k,t=v;if(v==1&&fn1<1)t=fn1<0?2:200;if(v>=7&&v<=9&&fn1)t=194+v;if(v===ANGEL_LOG_ID&&fn1)t=204;if(v==13&&fn1>0)t=205;
       if(ny<top-1&&dimension==="overworld"&&(worldTemplate==="classic"||worldTemplate==="smp")){
         let lit=.45;
         if(Llen>0)for(let li=0;li<Llen;li+=3){lit=Math.max(lit,1.9-Math.hypot(L[li]-x-fn0,L[li+1]-ny,L[li+2]-z-fn2)*.2)}
         lit=Math.min(1.7,lit);
         cr=cg=cb=k*lit;p+=16;
       }
-      if(isGlow){const gVal=3/f[3];pushFaceSB(meshSB,lx,y,lz,f,gVal,gVal,gVal,1,1,0,fluid?9:0,t,0,0)}
+      if(isGlow){const gVal=3/f[3];pushFaceSB(meshSB,lx,y,lz,f,gVal,gVal,gVal,1,1,0,v===LAVA_ID?10:(fluid?9:0),t,0,0)}
       else pushFaceSB(meshSB,lx,y,lz,f,cr,cg,cb,1,1,useAO&&!fluid?1:0,p,t,ox,oz);
     }
     if(v===FARMLAND_ID&&y<H-1){
@@ -3246,7 +3441,7 @@ function mesh(cx,cz){
       if(r<.14){
         const t=r<.015?211:r<.03?212:210,ub=UV_UB[t],vb=UV_VB[t];
         sbEnsure(meshSB,108);
-        for(let bi=0;bi<2;bi++){const a_=CROSS_B[bi][0];for(let qi=0;qi<6;qi++){const i_=CROSS_Q[qi][0],j_=CROSS_Q[qi][1];pushVertSB(meshSB,lx+.1+.8*i_,y+1+(1-j_)*.7,lz+.1+.8*(a_?1-i_:i_),k,k,k,0,ub+i_*UV_SPAN,vb+j_*UV_SPAN)}}
+        for(let bi=0;bi<2;bi++){const a_=CROSS_B[bi][0];for(let qi=0;qi<6;qi++){const i_=CROSS_Q[qi][0],j_=CROSS_Q[qi][1];pushVertSB(meshSB,lx+.1+.8*i_,y+1+(1-j_)*.7,lz+.1+.8*(a_?1-i_:i_),k,k,k,j_===0?11:0,ub+i_*UV_SPAN,vb+j_*UV_SPAN)}}
       }
     }
   }
@@ -3824,6 +4019,7 @@ function body(){
         $("bossBarHp").textContent=`${bHp.toLocaleString()} / 120,000 HP`;
         $("bossFill").style.width=`${Math.max(0,Math.min(100,(boss.hp/120000)*100))}%`;
       }else bb.style.display="none";
+      document.body.classList.toggle("boss-on",bSig!=="off");
     }
   }
   const a=clock/360%1,phaseIcon=a<.42?" ☀️":a<.5?" 🌇":a<.92?" 🌙":" 🌅";
@@ -3899,7 +4095,7 @@ function enterAngelsRealm(){
   meshes.clear();chunks.clear();clearAllEdits();M.clear();
   mobs=[];arrows=[];bits=[];
   dimension="angels";
-  P.x=sx+.5;P.z=sz+.5;P.y=32.2;P.vy=0;P.yaw=Math.PI;P.pit=-0.1;
+  P.x=sx+.5;P.z=sz+.5;P.y=32.2;P.vy=0;P.yaw=0;P.pit=-0.1;
   // Spawn Angel Guardians on islands + Archangel Spartos (if cooldown clear!)
   for(const[dx,dz]of[[-6,-4],[6,-4],[-7,5],[7,5]]){
     mobs.push({kind:"angel",x:sx+dx,y:32.2,z:sz+dz,vy:0,yaw:0,hp:ANIMAL_INFO.angel.hp,phase:0,amp:0,timer:1,walking:true,hurtFlash:0,fuse:0,atkCd:1.2});
@@ -5749,6 +5945,21 @@ function update(dt){
       else hurt(200,"Fell into the void!",true);
     }
   }
+  // Realistic water splash droplets, lava embers, fire sparks & ambient celestial/firefly motes
+  if(cfg.particles&&bits.length<Math.max(24,perfAlloc.maxParticles-8)){
+    if(wet&&mag>0.25&&Math.random()<0.38){
+      const spA=Math.random()*6.283;
+      bits.push({x:P.x+Math.cos(spA)*0.32,y:P.y+0.25,z:P.z+Math.sin(spA)*0.32,vx:Math.cos(spA)*1.3,vy:2.2+Math.random()*1.6,vz:Math.sin(spA)*1.3,t:0.42,maxT:0.42,sz:0.09,grav:11,i:6,glow:1,cr:0.65,cg:0.9,cb:1.0});
+    }
+    if((inLava||fireTimer>0)&&Math.random()<0.35){
+      bits.push({x:P.x+(Math.random()-.5)*0.6,y:P.y+0.4+Math.random()*1.2,z:P.z+(Math.random()-.5)*0.6,vx:(Math.random()-.5)*1.2,vy:2.0+Math.random()*2.2,vz:(Math.random()-.5)*1.2,t:0.55,maxT:0.55,sz:0.09,grav:-1.8,drag:0.96,i:255,glow:1,cr:1.0,cg:0.48+Math.random()*0.4,cb:0.12});
+    }
+    if(dimension==="angels"&&Math.random()<0.16){
+      bits.push({x:P.x+(Math.random()-.5)*18,y:P.y+Math.random()*7-1,z:P.z+(Math.random()-.5)*18,vx:(Math.random()-.5)*0.4,vy:0.35+Math.random()*0.5,vz:(Math.random()-.5)*0.4,t:2.6,maxT:2.6,sz:0.11,grav:0,drag:0.99,i:255,glow:1,cr:1.0,cg:0.92,cb:0.55});
+    }else if(light<0.32&&Math.random()<0.1){
+      bits.push({x:P.x+(Math.random()-.5)*18,y:P.y+0.3+Math.random()*3.5,z:P.z+(Math.random()-.5)*18,vx:(Math.random()-.5)*0.6,vy:(Math.random()-.5)*0.35,vz:(Math.random()-.5)*0.6,t:2.8,maxT:2.8,sz:0.085,grav:0,drag:0.98,i:255,glow:1,cr:0.78,cg:1.0,cb:0.42});
+    }
+  }
   // Lava contact damages player & ignites them; water extinguishes fire!
   if(!creative){
     if(wet&&fireTimer>0){fireTimer=0;say("Water extinguished the fire!")}
@@ -6572,9 +6783,19 @@ function renderSceneWithCamera(VP,e,sky,topSky,hz,ang,dusk,isVR,ox=0,oz=0){
   gl.bindBuffer(34962,sBuf);
   gl.enableVertexAttribArray(sLocP);
   gl.vertexAttribPointer(sLocP,2,5126,false,0,0);
+  const nowSec=performance.now()/1000;
+  const isAngels=dimension==="angels"?1.0:0.0;
+  const sunYawRel=Math.atan2(Math.cos(ang),-0.3)-P.yaw;
+  const sunSx=Math.max(-0.6,Math.min(1.6,0.5+Math.sin(sunYawRel)*0.55));
+  const sunSy=Math.max(-0.3,Math.min(1.3,hz+Math.sin(ang)*0.48));
   gl.uniform3fv(sTop,topSky);
   gl.uniform3fv(sHor,sky);
   gl.uniform1f(sHz,hz);
+  if(sTime)gl.uniform1f(sTime,nowSec);
+  if(sLight)gl.uniform1f(sLight,light);
+  if(sDusk)gl.uniform1f(sDusk,dusk);
+  if(sAngel)gl.uniform1f(sAngel,isAngels);
+  if(sSunPos)gl.uniform2f(sSunPos,sunSx,sunSy);
   gl.drawArrays(4,0,6);
   gl.depthMask(true);
   gl.enable(gl.DEPTH_TEST);
@@ -6589,8 +6810,11 @@ function renderSceneWithCamera(VP,e,sky,topSky,hz,ang,dusk,isVR,ox=0,oz=0){
   gl.bindTexture(3553,atlasTex);
   gl.uniform3fv(uk,sky);
   gl.uniform1f(ul,light);
-  const nowSec=performance.now()/1000;
-  gl.uniform1f(ut,nowSec);
+  const _P=125.66370614359172;
+  gl.uniform1f(ut,nowSec%_P);
+  if(uOrig){gl.uniform2f(uOrig,((ox%_P)+_P)%_P,((oz%_P)+_P)%_P)}
+  if(uDusk)gl.uniform1f(uDusk,dusk);
+  if(uAngel)gl.uniform1f(uAngel,isAngels);
   gl.uniformMatrix4fv(um,false,VP);
   gl.uniform3fv(ue,EL_VEC);
   gl.uniform1f(uf,D*16);
@@ -6686,80 +6910,123 @@ function renderSceneWithCamera(VP,e,sky,topSky,hz,ang,dusk,isVR,ox=0,oz=0){
     const tb=(cr,cg,cb)=>hurt?cb*0.35:cb;
     const br=tr(1,1,1),bg=tg(1,1,1),bb_=tb(1,1,1);
     if(m.kind==="sheep"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.36,0.42,-0.52,0.36,1.02,0.48,br,bg,bb_,220);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.25,0.62,-0.88,0.25,1.08,-0.46,br,bg,bb_,220);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.2,0.64,-0.98,0.2,0.96,-0.84,tr(0.84,0.74,0.62),tg(0.84,0.74,0.62),tb(0.84,0.74,0.62));
+      const woolR=tr(0.98,0.97,0.93),woolG=tg(0.98,0.97,0.93),woolB=tb(0.98,0.97,0.93);
+      const skinR=tr(0.84,0.73,0.62),skinG=tg(0.84,0.73,0.62),skinB=tb(0.84,0.73,0.62);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.37,0.42,-0.52,0.37,1.02,0.48,woolR,woolG,woolB,220);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.27,1.0,-0.38,0.27,1.12,0.36,woolR,woolG,woolB,220);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.26,0.62,-0.88,0.26,1.08,-0.46,woolR,woolG,woolB,220);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.18,1.06,-0.78,0.18,1.17,-0.54,woolR,woolG,woolB,220);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.2,0.63,-1.0,0.2,0.96,-0.84,skinR,skinG,skinB);
       if(!farDetail){
-        pushAnimalBoxSB(mx,my,mz,yw,-0.24,0.78,-0.78,-0.18,0.92,-0.68,tr(0.84,0.74,0.62),tg(0.84,0.74,0.62),tb(0.84,0.74,0.62));
-        pushAnimalBoxSB(mx,my,mz,yw,0.18,0.78,-0.78,0.24,0.92,-0.68,tr(0.84,0.74,0.62),tg(0.84,0.74,0.62),tb(0.84,0.74,0.62));
-        pushAnimalBoxSB(mx,my,mz,yw,-0.16,0.82,-1.0,-0.08,0.9,-0.96,tr(0.1,0.1,0.12),tg(0.1,0.1,0.12),tb(0.1,0.1,0.12));
-        pushAnimalBoxSB(mx,my,mz,yw,0.08,0.82,-1.0,0.16,0.9,-0.96,tr(0.1,0.1,0.12),tg(0.1,0.1,0.12),tb(0.1,0.1,0.12));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.32,0.76,-0.78,-0.2,0.9,-0.66,skinR,skinG,skinB);
+        pushAnimalBoxSB(mx,my,mz,yw,0.2,0.76,-0.78,0.32,0.9,-0.66,skinR,skinG,skinB);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.11,0.66,0.46,0.11,0.88,0.62,woolR,woolG,woolB,220);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.16,0.81,-1.02,-0.08,0.9,-0.97,tr(0.08,0.08,0.1),tg(0.08,0.08,0.1),tb(0.08,0.08,0.1));
+        pushAnimalBoxSB(mx,my,mz,yw,0.08,0.81,-1.02,0.16,0.9,-0.97,tr(0.08,0.08,0.1),tg(0.08,0.08,0.1),tb(0.08,0.08,0.1));
       }
-      const lr=tr(0.36,0.31,0.27),lg=tg(0.36,0.31,0.27),lb=tb(0.36,0.31,0.27);
+      const lr=tr(0.32,0.27,0.24),lg=tg(0.32,0.27,0.24),lb=tb(0.32,0.27,0.24);
       pushAnimalBoxSB(mx,my,mz,yw,-0.31,0,-0.43+sw,-0.13,0.44,-0.25+sw,lr,lg,lb);
       pushAnimalBoxSB(mx,my,mz,yw,0.13,0,-0.43-sw,0.31,0.44,-0.25-sw,lr,lg,lb);
       pushAnimalBoxSB(mx,my,mz,yw,-0.31,0,0.23-sw,-0.13,0.44,0.41-sw,lr,lg,lb);
       pushAnimalBoxSB(mx,my,mz,yw,0.13,0,0.23+sw,0.31,0.44,0.41+sw,lr,lg,lb);
     }else if(m.kind==="cow"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.42,0.52,-0.62,0.42,1.22,0.58,br,bg,bb_,221);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.26,0.78,-1.02,0.26,1.28,-0.56,br,bg,bb_,221);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.2,0.78,-1.14,0.2,0.98,-0.98,tr(0.86,0.62,0.65),tg(0.86,0.62,0.65),tb(0.86,0.62,0.65));
+      pushAnimalBoxSB(mx,my,mz,yw,-0.43,0.52,-0.62,0.43,1.22,0.58,br,bg,bb_,221);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.27,0.78,-1.02,0.27,1.28,-0.56,br,bg,bb_,221);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.21,0.76,-1.16,0.21,0.98,-0.98,tr(0.88,0.64,0.66),tg(0.88,0.64,0.66),tb(0.88,0.64,0.66));
       if(!farDetail){
-        const hr=tr(0.88,0.84,0.76),hg=tg(0.88,0.84,0.76),hb=tb(0.88,0.84,0.76);
-        pushAnimalBoxSB(mx,my,mz,yw,-0.32,1.22,-0.88,-0.22,1.46,-0.78,hr,hg,hb);
-        pushAnimalBoxSB(mx,my,mz,yw,0.22,1.22,-0.88,0.32,1.46,-0.78,hr,hg,hb);
+        const hr=tr(0.92,0.88,0.78),hg=tg(0.92,0.88,0.78),hb=tb(0.92,0.88,0.78);
+        const bellR=tr(0.98,0.78,0.22),bellG=tg(0.98,0.78,0.22),bellB=tb(0.98,0.78,0.22);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.33,1.22,-0.88,-0.22,1.46,-0.78,hr,hg,hb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.36,1.42,-0.9,-0.26,1.52,-0.8,hr,hg,hb);
+        pushAnimalBoxSB(mx,my,mz,yw,0.22,1.22,-0.88,0.33,1.46,-0.78,hr,hg,hb);
+        pushAnimalBoxSB(mx,my,mz,yw,0.26,1.42,-0.9,0.36,1.52,-0.8,hr,hg,hb);
+        // Brass cowbell collar
+        pushAnimalBoxSB(mx,my,mz,yw,-0.3,0.66,-0.68,0.3,0.76,-0.56,tr(0.66,0.16,0.18),tg(0.66,0.16,0.18),tb(0.66,0.16,0.18));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.07,0.52,-0.72,0.07,0.68,-0.6,bellR,bellG,bellB);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.05,0.58,0.56,0.05,1.04,0.66,tr(0.24,0.18,0.15),tg(0.24,0.18,0.15),tb(0.24,0.18,0.15));
         pushAnimalBoxSB(mx,my,mz,yw,-0.2,1.02,-1.05,-0.11,1.11,-1.0,tr(0.08,0.08,0.1),tg(0.08,0.08,0.1),tb(0.08,0.08,0.1));
         pushAnimalBoxSB(mx,my,mz,yw,0.11,1.02,-1.05,0.2,1.11,-1.0,tr(0.08,0.08,0.1),tg(0.08,0.08,0.1),tb(0.08,0.08,0.1));
       }
-      pushAnimalBoxSB(mx,my,mz,yw,-0.37,0,-0.54+sw,-0.17,0.54,-0.34+sw,br,bg,bb_,221);
-      pushAnimalBoxSB(mx,my,mz,yw,0.17,0,-0.54-sw,0.37,0.54,-0.34-sw,br,bg,bb_,221);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.37,0,0.32-sw,-0.17,0.54,0.52-sw,br,bg,bb_,221);
-      pushAnimalBoxSB(mx,my,mz,yw,0.17,0,0.32+sw,0.37,0.54,0.52+sw,br,bg,bb_,221);
+      const hvR=tr(0.18,0.16,0.15),hvG=tg(0.18,0.16,0.15),hvB=tb(0.18,0.16,0.15);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.37,0.12,-0.54+sw,-0.17,0.54,-0.34+sw,br,bg,bb_,221);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.38,0,-0.55+sw,-0.16,0.13,-0.33+sw,hvR,hvG,hvB);
+      pushAnimalBoxSB(mx,my,mz,yw,0.17,0.12,-0.54-sw,0.37,0.54,-0.34-sw,br,bg,bb_,221);
+      pushAnimalBoxSB(mx,my,mz,yw,0.16,0,-0.55-sw,0.38,0.13,-0.33-sw,hvR,hvG,hvB);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.37,0.12,0.32-sw,-0.17,0.54,0.52-sw,br,bg,bb_,221);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.38,0,0.31-sw,-0.16,0.13,0.53-sw,hvR,hvG,hvB);
+      pushAnimalBoxSB(mx,my,mz,yw,0.17,0.12,0.32+sw,0.37,0.54,0.52+sw,br,bg,bb_,221);
+      pushAnimalBoxSB(mx,my,mz,yw,0.16,0,0.31+sw,0.38,0.13,0.53+sw,hvR,hvG,hvB);
     }else if(m.kind==="pig"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.34,0.28,-0.46,0.34,0.78,0.46,br,bg,bb_,222);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.35,0.28,-0.46,0.35,0.78,0.46,br,bg,bb_,222);
       pushAnimalBoxSB(mx,my,mz,yw,-0.26,0.4,-0.86,0.26,0.88,-0.4,br,bg,bb_,222);
-      const snr=tr(0.89,0.48,0.58),sng=tg(0.89,0.48,0.58),snb=tb(0.89,0.48,0.58);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.15,0.46,-0.98,0.15,0.66,-0.84,snr,sng,snb);
+      const snr=tr(0.92,0.52,0.62),sng=tg(0.92,0.52,0.62),snb=tb(0.92,0.52,0.62);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.15,0.45,-0.99,0.15,0.66,-0.84,snr,sng,snb);
       if(!farDetail){
-        pushAnimalBoxSB(mx,my,mz,yw,-0.28,0.82,-0.7,-0.18,0.96,-0.56,snr,sng,snb);
-        pushAnimalBoxSB(mx,my,mz,yw,0.18,0.82,-0.7,0.28,0.96,-0.56,snr,sng,snb);
-        pushAnimalBoxSB(mx,my,mz,yw,-0.06,0.58,0.44,0.06,0.72,0.56,snr,sng,snb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.1,0.52,-1.01,-0.04,0.59,-0.97,tr(0.45,0.2,0.26),tg(0.45,0.2,0.26),tb(0.45,0.2,0.26));
+        pushAnimalBoxSB(mx,my,mz,yw,0.04,0.52,-1.01,0.1,0.59,-0.97,tr(0.45,0.2,0.26),tg(0.45,0.2,0.26),tb(0.45,0.2,0.26));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.16,0.7,-0.88,-0.09,0.78,-0.84,tr(0.08,0.08,0.1),tg(0.08,0.08,0.1),tb(0.08,0.08,0.1));
+        pushAnimalBoxSB(mx,my,mz,yw,0.09,0.7,-0.88,0.16,0.78,-0.84,tr(0.08,0.08,0.1),tg(0.08,0.08,0.1),tb(0.08,0.08,0.1));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.32,0.78,-0.7,-0.18,0.95,-0.56,snr,sng,snb);
+        pushAnimalBoxSB(mx,my,mz,yw,0.18,0.78,-0.7,0.32,0.95,-0.56,snr,sng,snb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.06,0.56,0.44,0.06,0.72,0.58,snr,sng,snb);
       }
       pushAnimalBoxSB(mx,my,mz,yw,-0.3,0,-0.38+sw,-0.14,0.3,-0.22+sw,br,bg,bb_,222);
       pushAnimalBoxSB(mx,my,mz,yw,0.14,0,-0.38-sw,0.3,0.3,-0.22-sw,br,bg,bb_,222);
       pushAnimalBoxSB(mx,my,mz,yw,-0.3,0,0.22-sw,-0.14,0.3,0.38-sw,br,bg,bb_,222);
       pushAnimalBoxSB(mx,my,mz,yw,0.14,0,0.22+sw,0.3,0.3,0.38+sw,br,bg,bb_,222);
     }else if(m.kind==="zombie"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.25,0.72,-0.15,0.25,1.44,0.15,tr(0.18,0.48,0.54),tg(0.18,0.48,0.54),tb(0.18,0.48,0.54),12);
+      const tunR=tr(0.16,0.52,0.56),tunG=tg(0.16,0.52,0.56),tunB=tb(0.16,0.52,0.56);
+      const beltR=tr(0.32,0.24,0.16),beltG=tg(0.32,0.24,0.16),beltB=tb(0.32,0.24,0.16);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.25,0.72,-0.15,0.25,1.44,0.15,tunR,tunG,tunB,12);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.27,0.74,-0.17,0.27,0.86,0.17,beltR,beltG,beltB);
       pushAnimalBoxSB(mx,my,mz,yw,-0.24,1.44,-0.24,0.24,1.92,0.24,br,bg,bb_,224);
       if(!farDetail){
-        pushAnimalBoxSB(mx,my,mz,yw,-0.16,1.64,-0.27,-0.06,1.74,-0.23,tr(0.08,0.1,0.08),tg(0.08,0.1,0.08),tb(0.08,0.1,0.08));
-        pushAnimalBoxSB(mx,my,mz,yw,0.06,1.64,-0.27,0.16,1.74,-0.23,tr(0.08,0.1,0.08),tg(0.08,0.1,0.08),tb(0.08,0.1,0.08));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.26,1.84,-0.26,0.26,1.96,0.26,tr(0.12,0.26,0.12),tg(0.12,0.26,0.12),tb(0.12,0.26,0.12));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.17,1.62,-0.27,-0.06,1.72,-0.23,tr(0.12,0.92,0.32),tg(0.12,0.92,0.32),tb(0.12,0.92,0.32));
+        pushAnimalBoxSB(mx,my,mz,yw,0.06,1.62,-0.27,0.17,1.72,-0.23,tr(0.12,0.92,0.32),tg(0.12,0.92,0.32),tb(0.12,0.92,0.32));
+        // Armored shoulder cuffs
+        pushAnimalBoxSB(mx,my,mz,yw,-0.5,1.22,-0.16,-0.26,1.46,0.16,tunR,tunG,tunB);
+        pushAnimalBoxSB(mx,my,mz,yw,0.26,1.22,-0.16,0.5,1.46,0.16,tunR,tunG,tunB);
       }
-      pushAnimalBoxSB(mx,my,mz,yw,-0.46,1.16,-0.56,-0.26,1.38,0.08,br,bg,bb_,224);
-      pushAnimalBoxSB(mx,my,mz,yw,0.26,1.16,-0.56,0.46,1.38,0.08,br,bg,bb_,224);
-      const pr=tr(0.24,0.24,0.42),pg_=tg(0.24,0.24,0.42),pb=tb(0.24,0.24,0.42);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.46,1.16,-0.58,-0.26,1.38,0.08,br,bg,bb_,224);
+      pushAnimalBoxSB(mx,my,mz,yw,0.26,1.16,-0.58,0.46,1.38,0.08,br,bg,bb_,224);
+      const pr=tr(0.22,0.24,0.44),pg_=tg(0.22,0.24,0.44),pb=tb(0.22,0.24,0.44);
       pushAnimalBoxSB(mx,my,mz,yw,-0.22,0,-0.11+sw,-0.02,0.74,0.11+sw,pr,pg_,pb);
       pushAnimalBoxSB(mx,my,mz,yw,0.02,0,-0.11-sw,0.22,0.74,0.11-sw,pr,pg_,pb);
     }else if(m.kind==="skeleton"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.2,0.75,-0.1,0.2,1.42,0.1,br,bg,bb_,225);
+      // Ribcage, spine & quiver
+      pushAnimalBoxSB(mx,my,mz,yw,-0.2,1.18,-0.12,0.2,1.4,0.12,br,bg,bb_,225);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.07,0.75,-0.07,0.07,1.4,0.07,br,bg,bb_,225);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.2,0.75,-0.11,0.2,0.9,0.11,br,bg,bb_,225);
+      if(!farDetail){
+        pushAnimalBoxSB(mx,my,mz,yw,-0.22,1.02,-0.12,0.22,1.1,0.12,br,bg,bb_,225);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.12,0.96,0.12,0.16,1.58,0.28,tr(0.46,0.28,0.16),tg(0.46,0.28,0.16),tb(0.46,0.28,0.16));
+      }
       pushAnimalBoxSB(mx,my,mz,yw,-0.23,1.42,-0.23,0.23,1.88,0.23,br,bg,bb_,225);
       if(!farDetail){
-        pushAnimalBoxSB(mx,my,mz,yw,-0.16,1.6,-0.26,-0.05,1.7,-0.22,tr(0.12,0.12,0.14),tg(0.12,0.12,0.14),tb(0.12,0.12,0.14));
-        pushAnimalBoxSB(mx,my,mz,yw,0.05,1.6,-0.26,0.16,1.7,-0.22,tr(0.12,0.12,0.14),tg(0.12,0.12,0.14),tb(0.12,0.12,0.14));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.16,1.6,-0.26,-0.05,1.7,-0.22,tr(0.08,0.09,0.12),tg(0.08,0.09,0.12),tb(0.08,0.09,0.12));
+        pushAnimalBoxSB(mx,my,mz,yw,0.05,1.6,-0.26,0.16,1.7,-0.22,tr(0.08,0.09,0.12),tg(0.08,0.09,0.12),tb(0.08,0.09,0.12));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.12,1.63,-0.27,-0.08,1.67,-0.24,2.35,2.85,3.0);
+        pushAnimalBoxSB(mx,my,mz,yw,0.08,1.63,-0.27,0.12,1.67,-0.24,2.35,2.85,3.0);
       }
       pushAnimalBoxSB(mx,my,mz,yw,-0.34,1.18,-0.46,-0.2,1.34,0.04,br,bg,bb_,225);
       pushAnimalBoxSB(mx,my,mz,yw,0.2,1.18,-0.46,0.34,1.34,0.04,br,bg,bb_,225);
-      pushAnimalBoxSB(mx,my,mz,yw,0.24,1.02,-0.58,0.3,1.52,-0.48,tr(0.52,0.34,0.18),tg(0.52,0.34,0.18),tb(0.52,0.34,0.18));
+      // Recurve bow & bowstring
+      pushAnimalBoxSB(mx,my,mz,yw,0.23,0.96,-0.6,0.31,1.58,-0.49,tr(0.58,0.36,0.18),tg(0.58,0.36,0.18),tb(0.58,0.36,0.18));
+      if(!farDetail){
+        pushAnimalBoxSB(mx,my,mz,yw,0.25,1.0,-0.49,0.28,1.54,-0.47,tr(0.88,0.88,0.82),tg(0.88,0.88,0.82),tb(0.88,0.88,0.82));
+      }
       pushAnimalBoxSB(mx,my,mz,yw,-0.16,0,-0.07+sw,-0.04,0.76,0.07+sw,br,bg,bb_,225);
       pushAnimalBoxSB(mx,my,mz,yw,0.04,0,-0.07-sw,0.16,0.76,0.07-sw,br,bg,bb_,225);
     }else if(m.kind==="creeper"){
       const flash=m.fuse>0&&((Math.floor(m.fuse*10)&1)===0);
       const puff=m.fuse>0?Math.sin(m.fuse*14)*0.08+m.fuse*0.08:0;
-      const cr=flash?1:br,cg=flash?1:bg,cb=flash?1:bb_,tileC=flash?255:226;
+      const cr=flash?2.95:br,cg=flash?2.95:bg,cb=flash?2.85:bb_,tileC=flash?255:226;
       pushAnimalBoxSB(mx,my,mz,yw,-0.26-puff,0.44,-0.16-puff,0.26+puff,1.26+puff,0.16+puff,cr,cg,cb,tileC);
       pushAnimalBoxSB(mx,my,mz,yw,-0.28-puff,1.26,-0.28-puff,0.28+puff,1.82+puff,0.28+puff,cr,cg,cb,tileC);
       if(!farDetail){
+        // Textured leaf-moss collar & glowing blast core when primed
+        pushAnimalBoxSB(mx,my,mz,yw,-0.3-puff,1.18,-0.2-puff,0.3+puff,1.3,-0.14-puff,tr(0.18,0.46,0.18),tg(0.18,0.46,0.18),tb(0.18,0.46,0.18),226);
         const fr=flash?0.9:tr(0.08,0.12,0.08),fg=flash?0.9:tg(0.08,0.12,0.08),fb=flash?0.9:tb(0.08,0.12,0.08);
         pushAnimalBoxSB(mx,my,mz,yw,-0.18,1.56,-0.3-puff,-0.06,1.68,-0.26-puff,fr,fg,fb);
         pushAnimalBoxSB(mx,my,mz,yw,0.06,1.56,-0.3-puff,0.18,1.68,-0.26-puff,fr,fg,fb);
@@ -6770,74 +7037,133 @@ function renderSceneWithCamera(VP,e,sky,topSky,hz,ang,dusk,isVR,ox=0,oz=0){
       pushAnimalBoxSB(mx,my,mz,yw,-0.28,0,0.1-sw,-0.08,0.46,0.3-sw,cr,cg,cb,tileC);
       pushAnimalBoxSB(mx,my,mz,yw,0.08,0,0.1+sw,0.28,0.46,0.3+sw,cr,cg,cb,tileC);
     }else if(m.kind==="spider"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.32,0.28,-0.48,0.32,0.68,0.48,br,bg,bb_,227);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.24,0.32,-0.78,0.24,0.64,-0.42,br,bg,bb_,227);
+      // Segmented abdomen with crimson hourglass mark
+      pushAnimalBoxSB(mx,my,mz,yw,-0.34,0.28,-0.16,0.34,0.72,0.52,br,bg,bb_,227);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.24,0.32,-0.5,0.24,0.62,-0.12,br,bg,bb_,227);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.25,0.32,-0.82,0.25,0.66,-0.46,br,bg,bb_,227);
       if(!farDetail){
-        const er=tr(0.92,0.12,0.18),eg=tg(0.92,0.12,0.18),eb=tb(0.92,0.12,0.18);
-        pushAnimalBoxSB(mx,my,mz,yw,-0.16,0.44,-0.82,-0.08,0.52,-0.75,er,eg,eb);
-        pushAnimalBoxSB(mx,my,mz,yw,0.08,0.44,-0.82,0.16,0.52,-0.75,er,eg,eb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.1,0.71,0.04,0.1,0.75,0.34,tr(0.86,0.14,0.2),tg(0.86,0.14,0.2),tb(0.86,0.14,0.2));
+        // Glowing crimson eyes & fangs
+        pushAnimalBoxSB(mx,my,mz,yw,-0.18,0.46,-0.85,-0.09,0.55,-0.78,2.98,2.16,2.2);
+        pushAnimalBoxSB(mx,my,mz,yw,0.09,0.46,-0.85,0.18,0.55,-0.78,2.98,2.16,2.2);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.09,0.42,-0.85,-0.03,0.48,-0.79,2.95,2.25,2.18);
+        pushAnimalBoxSB(mx,my,mz,yw,0.03,0.42,-0.85,0.09,0.48,-0.79,2.95,2.25,2.18);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.16,0.26,-0.92,-0.07,0.4,-0.8,tr(0.18,0.14,0.14),tg(0.18,0.14,0.14),tb(0.18,0.14,0.14));
+        pushAnimalBoxSB(mx,my,mz,yw,0.07,0.26,-0.92,0.16,0.4,-0.8,tr(0.18,0.14,0.14),tg(0.18,0.14,0.14),tb(0.18,0.14,0.14));
       }
-      for(let li=0;li<3;li++){
-        const lz=li===0?-0.25:li===1?0:0.25,lOff=(lz===0?-1:1)*sw;
-        pushAnimalBoxSB(mx,my,mz,yw,-0.75,0,lz-0.06+lOff,-0.3,0.42,lz+0.06+lOff,br,bg,bb_,227);
-        pushAnimalBoxSB(mx,my,mz,yw,0.3,0,lz-0.06-lOff,0.75,0.42,lz+0.06-lOff,br,bg,bb_,227);
+      // 8 articulated two-segment legs
+      for(let li=0;li<4;li++){
+        const lz=-0.32+li*0.22,lOff=(li&1?-1:1)*sw*0.9;
+        pushAnimalBoxSB(mx,my,mz,yw,-0.58,0.34,lz-0.05+lOff,-0.24,0.48,lz+0.05+lOff,br,bg,bb_,227);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.84,0,lz-0.05+lOff,-0.54,0.42,lz+0.05+lOff,br,bg,bb_,227);
+        pushAnimalBoxSB(mx,my,mz,yw,0.24,0.34,lz-0.05-lOff,0.58,0.48,lz+0.05-lOff,br,bg,bb_,227);
+        pushAnimalBoxSB(mx,my,mz,yw,0.54,0,lz-0.05-lOff,0.84,0.42,lz+0.05-lOff,br,bg,bb_,227);
       }
     }else if(m.kind==="slime"){
-      const hop=Math.abs(Math.sin((m.phase||0)*1.3))*0.24;
-      pushAnimalBoxSB(mx,my+hop,mz,yw,-0.4,0,-0.4,0.4,0.8,0.4,tr(0.85,1,0.85),tg(0.85,1,0.85),tb(0.85,1,0.85),228);
-      pushAnimalBoxSB(mx,my+hop,mz,yw,-0.24,0.16,-0.24,0.24,0.64,0.24,tr(0.2,0.58,0.18),tg(0.2,0.58,0.18),tb(0.2,0.58,0.18));
+      const hop=Math.abs(Math.sin((m.phase||0)*1.3))*0.26;
+      const squish=hop>0.05?0.06:-0.03;
+      // Outer jelly gel shell + glossy highlight + glowing core
+      pushAnimalBoxSB(mx,my+hop,mz,yw,-0.42-squish,0,-0.42-squish,0.42+squish,0.82-squish*0.7,0.42+squish,tr(0.84,1,0.84),tg(0.84,1,0.84),tb(0.84,1,0.84),228);
+      pushAnimalBoxSB(mx,my+hop,mz,yw,-0.24,0.16,-0.24,0.24,0.62,0.24,2.18,2.85,2.32);
       if(!farDetail){
-        pushAnimalBoxSB(mx,my+hop,mz,yw,-0.22,0.44,-0.42,-0.1,0.56,-0.36,tr(0.08,0.12,0.08),tg(0.08,0.12,0.08),tb(0.08,0.12,0.08));
-        pushAnimalBoxSB(mx,my+hop,mz,yw,0.1,0.44,-0.42,0.22,0.56,-0.36,tr(0.08,0.12,0.08),tg(0.08,0.12,0.08),tb(0.08,0.12,0.08));
+        pushAnimalBoxSB(mx,my+hop,mz,yw,-0.32,0.64,-0.32,0.02,0.84,0.02,2.72,2.98,2.78);
+        pushAnimalBoxSB(mx,my+hop,mz,yw,-0.22,0.46,-0.45-squish,-0.1,0.58,-0.38-squish,tr(0.08,0.12,0.08),tg(0.08,0.12,0.08),tb(0.08,0.12,0.08));
+        pushAnimalBoxSB(mx,my+hop,mz,yw,0.1,0.46,-0.45-squish,0.22,0.58,-0.38-squish,tr(0.08,0.12,0.08),tg(0.08,0.12,0.08),tb(0.08,0.12,0.08));
+        pushAnimalBoxSB(mx,my+hop,mz,yw,-0.08,0.26,-0.45-squish,0.08,0.34,-0.38-squish,tr(0.1,0.24,0.1),tg(0.1,0.24,0.1),tb(0.1,0.24,0.1));
       }
     }else if(m.kind==="end_shadow"){
-      pushAnimalBoxSB(mx,my,mz,yw,-0.24,1.15,-0.14,0.24,2.0,0.14,br,bg,bb_,229);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.25,2.0,-0.25,0.25,2.5,0.25,br,bg,bb_,229);
+      // Void knight torso with glowing core, armored shoulders & orbiting shards
+      pushAnimalBoxSB(mx,my,mz,yw,-0.25,1.15,-0.15,0.25,2.0,0.15,br,bg,bb_,229);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.26,2.0,-0.26,0.26,2.52,0.26,br,bg,bb_,229);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.1,1.48,-0.18,0.1,1.72,-0.14,2.82,2.24,3.0);
       if(!farDetail){
-        const er=tr(0.78,0.28,0.98),eg=tg(0.78,0.28,0.98),eb=tb(0.78,0.28,0.98);
-        pushAnimalBoxSB(mx,my,mz,yw,-0.18,2.22,-0.28,-0.06,2.3,-0.23,er,eg,eb);
-        pushAnimalBoxSB(mx,my,mz,yw,0.06,2.22,-0.28,0.18,2.3,-0.23,er,eg,eb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.18,2.22,-0.29,-0.06,2.31,-0.23,2.86,2.28,3.0);
+        pushAnimalBoxSB(mx,my,mz,yw,0.06,2.22,-0.29,0.18,2.31,-0.23,2.86,2.28,3.0);
+        // Crowned void horns
+        pushAnimalBoxSB(mx,my,mz,yw,-0.3,2.48,-0.14,-0.18,2.82,0.06,br,bg,bb_,229);
+        pushAnimalBoxSB(mx,my,mz,yw,0.18,2.48,-0.14,0.3,2.82,0.06,br,bg,bb_,229);
+        // Orbiting void crystal shards
+        const orb=nowSec*2.4+(m.x|0);
+        for(let oi=0;oi<3;oi++){
+          const oa=orb+oi*2.094,ox_=Math.cos(oa)*0.82,oz_=Math.sin(oa)*0.82,oy_=1.5+Math.sin(oa*2)*0.22;
+          pushAnimalBoxSB(mx,my,mz,0,ox_-0.08,oy_-0.08,oz_-0.08,ox_+0.08,oy_+0.08,oz_+0.08,2.78,2.22,3.0);
+        }
       }
-      pushAnimalBoxSB(mx,my,mz,yw,-0.4,1.0,-0.08+sw,-0.24,1.98,0.08+sw,br,bg,bb_,229);
-      pushAnimalBoxSB(mx,my,mz,yw,0.24,1.0,-0.08-sw,0.4,1.98,0.08-sw,br,bg,bb_,229);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.42,1.0,-0.09+sw,-0.24,2.0,0.09+sw,br,bg,bb_,229);
+      pushAnimalBoxSB(mx,my,mz,yw,0.24,1.0,-0.09-sw,0.42,2.0,0.09-sw,br,bg,bb_,229);
       pushAnimalBoxSB(mx,my,mz,yw,-0.2,0,-0.09-sw,-0.05,1.16,0.09-sw,br,bg,bb_,229);
       pushAnimalBoxSB(mx,my,mz,yw,0.05,0,-0.09+sw,0.2,1.16,0.09+sw,br,bg,bb_,229);
     }else if(m.kind==="angel"){
-      const gr=tr(0.98,0.82,0.26),gg=tg(0.98,0.82,0.26),gb=tb(0.98,0.82,0.26);
+      const gr=tr(0.98,0.84,0.28),gg=tg(0.98,0.84,0.28),gb=tb(0.98,0.84,0.28);
       const wr=tr(1.0,0.99,0.94),wg=tg(1.0,0.99,0.94),wb=tb(1.0,0.99,0.94);
-      const flap=Math.sin(nowSec*8+(m.x|0))*0.2;
-      pushAnimalBoxSB(mx,my,mz,yw,-0.26,0.68,-0.16,0.26,1.46,0.16,br,bg,bb_,230);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.24,1.46,-0.24,0.24,1.94,0.24,br,bg,bb_,230);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.26,2.04,-0.26,0.26,2.14,0.26,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.92,1.05+flap,0.16,-0.26,1.72+flap,0.28,wr,wg,wb,230);
-      pushAnimalBoxSB(mx,my,mz,yw,0.26,1.05+flap,0.16,0.92,1.72+flap,0.28,wr,wg,wb,230);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.2,0,-0.1+sw,-0.03,0.7,0.1+sw,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,0.03,0,-0.1-sw,0.2,0.7,0.1-sw,gr,gg,gb);
+      const flap=Math.sin(nowSec*7.5+(m.x|0))*0.2;
+      const hover=Math.sin(nowSec*3+(m.z|0))*0.1;
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.26,0.68,-0.16,0.26,1.46,0.16,br,bg,bb_,230);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.12,0.72,-0.18,0.12,1.44,0.18,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.24,1.46,-0.24,0.24,1.94,0.24,br,bg,bb_,230);
+      // Glowing rotating halo
+      pushAnimalBoxSB(mx,my+hover,mz,yw+nowSec*1.4,-0.28,2.06,-0.28,0.28,2.14,0.28,2.98,2.88,2.35);
+      // Shoulder pauldrons & twin-layered feathered wings
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.44,1.26,-0.2,-0.26,1.52,0.2,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.26,1.26,-0.2,0.44,1.52,0.2,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.98,1.08+flap,0.16,-0.26,1.76+flap,0.28,wr,wg,wb,230);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-1.28,1.28+flap*1.2,0.2,-0.92,1.88+flap*1.2,0.3,wr,wg,wb,230);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.26,1.08+flap,0.16,0.98,1.76+flap,0.28,wr,wg,wb,230);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.92,1.28+flap*1.2,0.2,1.28,1.88+flap*1.2,0.3,wr,wg,wb,230);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.2,0,-0.1+sw,-0.03,0.7,0.1+sw,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.03,0,-0.1-sw,0.2,0.7,0.1-sw,gr,gg,gb);
     }else if(m.kind==="angel_boss"){
-      const gr=tr(1.0,0.84,0.22),gg=tg(1.0,0.84,0.22),gb=tb(1.0,0.84,0.22);
-      const wr=tr(1.0,0.96,0.84),wg=tg(1.0,0.96,0.84),wb=tb(1.0,0.96,0.84);
-      const cr_=tr(0.88,0.18,0.34),cg_=tg(0.88,0.18,0.34),cb_=tb(0.88,0.18,0.34);
-      const flap=Math.sin(nowSec*6)*0.45;
-      pushAnimalBoxSB(mx,my,mz,yw,-0.7,1.2,-0.45,0.7,3.1,0.45,br,bg,bb_,231);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.74,2.0,-0.48,0.74,2.35,0.48,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.55,3.1,-0.55,0.55,4.1,0.55,br,bg,bb_,231);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.62,4.28,-0.62,0.62,4.48,0.62,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.34,3.55,-0.58,-0.12,3.75,-0.52,cr_,cg_,cb_);
-      pushAnimalBoxSB(mx,my,mz,yw,0.12,3.55,-0.58,0.34,3.75,-0.52,cr_,cg_,cb_);
-      pushAnimalBoxSB(mx,my,mz,yw,-2.4,1.9+flap,0.35,-0.7,3.5+flap,0.65,wr,wg,wb,231);
-      pushAnimalBoxSB(mx,my,mz,yw,0.7,1.9+flap,0.35,2.4,3.5+flap,0.65,wr,wg,wb,231);
-      pushAnimalBoxSB(mx,my,mz,yw,-1.05,1.8,-0.3,-0.72,3.05,0.3,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,0.72,1.8,-0.3,1.05,3.05,0.3,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,0.78,1.55,-1.55,0.98,2.95,-0.15,cr_,cg_,cb_);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.5,0,-0.25+sw,-0.1,1.22,0.25+sw,gr,gg,gb);
-      pushAnimalBoxSB(mx,my,mz,yw,0.1,0,-0.25-sw,0.5,1.22,0.25-sw,gr,gg,gb);
-    }else{ // horse (low-poly textured + 3D saddle!)
+      // Diablo-meets-Roblox radiant Archangel Spartos colossus!
+      const gr=tr(1.0,0.84,0.24),gg=tg(1.0,0.84,0.24),gb=tb(1.0,0.84,0.24);
+      const wr=tr(1.0,0.97,0.88),wg=tg(1.0,0.97,0.88),wb=tb(1.0,0.97,0.88);
+      const cr_=tr(0.9,0.14,0.32),cg_=tg(0.9,0.14,0.32),cb_=tb(0.9,0.14,0.32);
+      const flap=Math.sin(nowSec*5.2)*0.42;
+      const hover=Math.sin(nowSec*2.4)*0.16;
+      // Sculpted armored cuirass & crimson royal tabard
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.74,1.22,-0.46,0.74,3.15,0.46,br,bg,bb_,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.78,1.98,-0.5,0.78,2.42,0.5,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.32,0.72,-0.52,0.32,2.15,-0.44,cr_,cg_,cb_);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.32,0.85,0.44,0.32,2.95,0.54,cr_,cg_,cb_);
+      // Helmeted head, brow crown & blazing crimson eyes
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.56,3.15,-0.56,0.56,4.18,0.56,br,bg,bb_,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.64,3.95,-0.62,0.64,4.28,0.62,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.1,4.2,-0.66,0.1,4.68,-0.48,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.36,3.58,-0.6,-0.12,3.78,-0.52,2.98,2.16,2.3);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.12,3.58,-0.6,0.36,3.78,-0.52,2.98,2.16,2.3);
+      // Twin counter-rotating celestial halo rings
+      pushAnimalBoxSB(mx,my+hover,mz,yw+nowSec*1.1,-0.92,4.62,-0.92,0.92,4.78,0.92,2.98,2.88,2.35);
+      pushAnimalBoxSB(mx,my+hover,mz,yw-nowSec*1.6,-0.52,4.96,-0.52,0.52,5.12,0.52,2.98,2.62,2.24);
+      // Multi-tiered sweeping archangel wings (3 pinion layers!)
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-2.2,2.05+flap,0.34,-0.72,3.62+flap,0.66,wr,wg,wb,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-3.35,2.55+flap*1.25,0.44,-2.05,3.95+flap*1.25,0.7,wr,wg,wb,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-2.85,1.55+flap*0.95,0.38,-1.15,2.35+flap*0.95,0.6,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.72,2.05+flap,0.34,2.2,3.62+flap,0.66,wr,wg,wb,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,2.05,2.55+flap*1.25,0.44,3.35,3.95+flap*1.25,0.7,wr,wg,wb,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,1.15,1.55+flap*0.95,0.38,2.85,2.35+flap*0.95,0.6,gr,gg,gb);
+      // Massive pauldrons & gauntlets
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-1.28,2.65,-0.52,-0.74,3.38,0.52,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.74,2.65,-0.52,1.28,3.38,0.52,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-1.1,1.62,-0.32,-0.76,2.78,0.32,br,bg,bb_,231);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.76,1.62,-0.32,1.1,2.78,0.32,br,bg,bb_,231);
+      // Blazing Greatsword of Spartos with golden crossguard
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.62,1.68,-0.88,1.24,1.88,-0.62,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.84,1.5,-2.85,1.02,2.06,-0.78,2.98,2.24,2.36);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.89,1.56,-3.18,0.97,2.0,-2.72,2.98,2.9,2.4);
+      // Armored greaves & orbiting radiant shards
+      pushAnimalBoxSB(mx,my+hover,mz,yw,-0.54,0,-0.28+sw,-0.1,1.25,0.28+sw,gr,gg,gb);
+      pushAnimalBoxSB(mx,my+hover,mz,yw,0.1,0,-0.28-sw,0.54,1.25,0.28-sw,gr,gg,gb);
+      const bo=nowSec*1.8;
+      for(let oi=0;oi<4;oi++){
+        const oa=bo+oi*1.5708,ox_=Math.cos(oa)*1.85,oz_=Math.sin(oa)*1.85,oy_=2.4+Math.sin(oa*2.5)*0.45;
+        pushAnimalBoxSB(mx,my+hover,mz,0,ox_-0.12,oy_-0.12,oz_-0.12,ox_+0.12,oy_+0.12,oz_+0.12,2.98,2.85,2.28);
+      }
+    }else{ // horse (low-poly textured + bridle + golden saddle blanket!)
       const mr=tr(0.16,0.1,0.06),mg=tg(0.16,0.1,0.06),mb_=tb(0.16,0.1,0.06);
       const hr=tr(0.22,0.16,0.12),hg=tg(0.22,0.16,0.12),hb=tb(0.22,0.16,0.12);
       pushAnimalBoxSB(mx,my,mz,yw,-0.36,0.68,-0.68,0.36,1.28,0.68,br,bg,bb_,223);
       pushAnimalBoxSB(mx,my,mz,yw,-0.18,1.08,-0.92,0.18,1.76,-0.52,br,bg,bb_,223);
       pushAnimalBoxSB(mx,my,mz,yw,-0.17,1.48,-1.34,0.17,1.82,-0.74,br,bg,bb_,223);
-      pushAnimalBoxSB(mx,my,mz,yw,-0.08,1.16,-0.58,0.08,1.84,-0.46,mr,mg,mb_);
+      pushAnimalBoxSB(mx,my,mz,yw,-0.08,1.16,-0.58,0.08,1.88,-0.44,mr,mg,mb_);
       pushAnimalBoxSB(mx,my,mz,yw,-0.09,0.58,0.66,0.09,1.24,0.88,mr,mg,mb_);
       if(!farDetail){
         pushAnimalBoxSB(mx,my,mz,yw,-0.14,1.8,-0.88,-0.06,1.98,-0.78,br,bg,bb_,223);
@@ -6847,10 +7173,13 @@ function renderSceneWithCamera(VP,e,sky,topSky,hz,ang,dusk,isVR,ox=0,oz=0){
       }
       if(m.saddled){
         const lr=tr(0.62,0.32,0.14),lg=tg(0.62,0.32,0.14),lb=tb(0.62,0.32,0.14);
-        const sbr=tr(0.96,0.8,0.25),sbg=tg(0.96,0.8,0.25),sbb=tb(0.96,0.8,0.25);
-        pushAnimalBoxSB(mx,my,mz,yw,-0.39,1.22,-0.28,0.39,1.38,0.28,lr,lg,lb);
-        pushAnimalBoxSB(mx,my,mz,yw,-0.42,0.96,-0.08,-0.36,1.24,0.08,sbr,sbg,sbb);
-        pushAnimalBoxSB(mx,my,mz,yw,0.36,0.96,-0.08,0.42,1.24,0.08,sbr,sbg,sbb);
+        const sbr=tr(0.98,0.8,0.22),sbg=tg(0.98,0.8,0.22),sbb=tb(0.98,0.8,0.22);
+        // Crimson blanket + leather saddle + brass stirrups + bridle
+        pushAnimalBoxSB(mx,my,mz,yw,-0.4,1.06,-0.38,0.4,1.3,0.38,tr(0.76,0.16,0.22),tg(0.76,0.16,0.22),tb(0.76,0.16,0.22));
+        pushAnimalBoxSB(mx,my,mz,yw,-0.39,1.22,-0.28,0.39,1.4,0.28,lr,lg,lb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.42,0.92,-0.08,-0.36,1.24,0.08,sbr,sbg,sbb);
+        pushAnimalBoxSB(mx,my,mz,yw,0.36,0.92,-0.08,0.42,1.24,0.08,sbr,sbg,sbb);
+        pushAnimalBoxSB(mx,my,mz,yw,-0.19,1.5,-1.28,0.19,1.58,-1.14,lr,lg,lb);
       }
       const legSw=sw*1.3;
       pushAnimalBoxSB(mx,my,mz,yw,-0.3,0.14,-0.56+legSw,-0.14,0.7,-0.4+legSw,br,bg,bb_,223);
@@ -6912,7 +7241,12 @@ function renderSceneWithCamera(VP,e,sky,topSky,hz,ang,dusk,isVR,ox=0,oz=0){
   if(cfg.particles&&bits.length){
     for(let bi=0;bi<bits.length;bi++){
       const q=bits[bi],qx=q.x-ox,qy=q.y,qz=q.z-oz;
-      for(let fi=0;fi<6;fi++)pushFaceSB(dynSB,qx,qy,qz,F[fi],1,1,1,.12,.12,0,0,q.i,0,0);
+      const lifeF=q.maxT?Math.max(0.2,Math.min(1,q.t/q.maxT)):Math.max(0.25,Math.min(1,q.t*2.4));
+      const sz=(q.sz||0.12)*(0.45+0.55*lifeF);
+      const pr=q.glow?(2+(q.cr??1)):(q.cr??1);
+      const pg_c=q.glow?(2+(q.cg??1)):(q.cg??1);
+      const pb=q.glow?(2+(q.cb??1)):(q.cb??1);
+      for(let fi=0;fi<6;fi++){const f=F[fi],sh_=q.glow?f[3]:1;pushFaceSB(dynSB,qx,qy,qz,f,pr/sh_,pg_c/sh_,pb/sh_,sz,sz,0,0,q.i,0,0)}
     }
   }
 
@@ -7045,7 +7379,7 @@ function onXRFrame(time,frame){
   const dt=vrLastTime?Math.min(.05,Math.max(0,(time-vrLastTime)/1000)):0.016;
   vrLastTime=time;
 
-  for(let i=bits.length-1;i>=0;i--){const q=bits[i];q.t-=dt;if(q.t<=0){bits[i]=bits[bits.length-1];bits.pop()}else{q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt}}
+  for(let i=bits.length-1;i>=0;i--){const q=bits[i];q.t-=dt;if(q.t<=0){bits[i]=bits[bits.length-1];bits.pop()}else{const g=q.grav!==undefined?q.grav:14;q.vy-=g*dt;if(q.drag){q.vx*=q.drag;q.vy*=q.drag;q.vz*=q.drag}q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt}}
   if(bits.length>perfAlloc.maxParticles)bits.length=perfAlloc.maxParticles;
   const lerpK=Math.min(1,dt*12);
   for(const [,rp] of mpPeers){if(rp.state){rp.rx+=(rp.state.x-rp.rx)*lerpK;rp.ry+=(rp.state.y-rp.ry)*lerpK;rp.rz+=(rp.state.z-rp.rz)*lerpK}}
@@ -7166,7 +7500,7 @@ function loop(t){
       if(cfg.fpsChart)drawFpsChart();
       fpsAcc=0;fpsFrames=0;
     }
-    for(let i=bits.length-1;i>=0;i--){const q=bits[i];q.t-=dt;if(q.t<=0){bits[i]=bits[bits.length-1];bits.pop()}else{q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt}}
+    for(let i=bits.length-1;i>=0;i--){const q=bits[i];q.t-=dt;if(q.t<=0){bits[i]=bits[bits.length-1];bits.pop()}else{const g=q.grav!==undefined?q.grav:14;q.vy-=g*dt;if(q.drag){q.vx*=q.drag;q.vy*=q.drag;q.vz*=q.drag}q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt}}
     if(bits.length>perfAlloc.maxParticles)bits.length=perfAlloc.maxParticles;
     const lerpK=Math.min(1,dt*12);
     for(const [,rp] of mpPeers){if(rp.state){rp.rx+=(rp.state.x-rp.rx)*lerpK;rp.ry+=(rp.state.y-rp.ry)*lerpK;rp.rz+=(rp.state.z-rp.rz)*lerpK}}
@@ -8006,53 +8340,53 @@ $("craftOnlyBtn").onclick=()=>{craftOnly=!craftOnly;sfxUi();ui()};
  * Dingle's Marketplace (Weapons, Gear, Official Capes, Skins & Texture Packs)
  * -------------------------------------------------------------------------- */
 const DINGLE_MERCH=[
-  {id:"turbo cash register",title:"Turbo Cash Register",price:120,taxRate:0.10,maxOwned:3,desc:"Special register! Generates 64 coins/sec (max 2,000 lifetime, 60s anti-dupe vault). Max 3 owned!"},
-  {id:"architect bot",title:"Architect Mega Bot",price:1800,taxRate:0.10,desc:"Builds EVERY machine, giant storage hall (8–10×64/chest), underground staircase vault & farm base!"},
-  {id:"player bot",title:"Player Bot",price:75,taxRate:0.10,desc:"Place anywhere to spawn an autonomous player bot that mines, crafts, builds bases & runs machinery!"},
-  {id:"dingle lucky block",title:"Dingle Lucky Block",price:500,taxRate:0.10,desc:"Grants 400 Dingle Coins on break — 1.2% ULTRA RARE chance for 2,000–3,000 coins!"},
-  {id:"mob spawner",title:"Mob Spawner (Zombie)",price:220,taxRate:0.10,desc:"Spawns 1 stacked mob (up to 12×, zero lag). Max 6 spawners per world!"},
-  {id:"skeleton spawner",title:"Skeleton Spawner",price:260,taxRate:0.10,desc:"Spawns stacked Skeletons (40🪙 each × stack). Max 6 spawners per world!"},
-  {id:"creeper spawner",title:"Creeper Spawner",price:380,taxRate:0.10,desc:"Spawns stacked Creepers (200🪙 each × stack). Max 6 spawners per world!"},
-  {id:"spider spawner",title:"Spider Spawner",price:240,taxRate:0.10,desc:"Spawns stacked Spiders (25🪙 each × stack). Max 6 spawners per world!"},
-  {id:"slime spawner",title:"Slime Spawner",price:220,taxRate:0.10,desc:"Spawns stacked Slimes (20🪙 each × stack). Max 6 spawners per world!"},
-  {id:"angel spawner",title:"Angel Spawner",price:360,taxRate:0.10,desc:"Spawns stacked Angels (60🪙 each × stack). Max 6 spawners per world!"},
-  {id:"bow",title:"Bow",price:60,desc:"Shoot Arrows with knockback — essential for Lucky Wars!"},
-  {id:"lucky bow",title:"Lucky Bow",price:160,desc:"High-velocity boosted bow dealing heavy knockback & damage!"},
-  {id:"arrow",title:"Arrows (×16)",price:25,qty:16,desc:"Pack of 16 Arrows for Bow & Lucky Bow!"},
-  {id:"hoe",title:"Farming Hoe",price:25,desc:"Till Dirt/Grass into Farmland — crops grow indoors & outdoors!"},
-  {id:"shadowflame blade",title:"Shadowflame Blade",price:180,desc:"Custom violet chaos blade dealing 36+ dmg / hit"},
-  {id:"thunderstrike hammer",title:"Thunderstrike Hammer",price:240,desc:"Lightning warhammer dealing 42+ dmg / hit"},
-  {id:"angelic halberd",title:"Angelic Halberd",price:320,desc:"Radiant polearm dealing 48+ dmg / hit"},
-  {id:"voidwalker katana",title:"Voidwalker Katana",price:210,desc:"Razor-sharp void blade dealing 34+ dmg / hit"},
-  {id:"dingle banhammer",title:"Dingle Banhammer",price:450,desc:"Supreme meme mallet dealing 55+ dmg / hit!"},
-  {id:"dingle hoodie",title:"Dingle Hoodie",price:50,desc:"2× Speed & high jump for 60s + full heal"},
-  {id:"dingle cap",title:"Dingle Cap",price:75,desc:"5× Mega Mining Speed for 60s"},
-  {id:"dingle mug",title:"Dingle Mug",price:40,desc:"Instant full HP + 30s regeneration"},
-  {id:"dingle energy",title:"Dingle Energy",price:90,desc:"Super Leap & zero fall damage for 45s"},
-  {id:"dingle trophy",title:"Dingle Trophy",price:150,desc:"Drops 8 Diamonds, 8 Rubies, 8 Emeralds & 16 Gold"},
-  {id:"saddle",title:"Saddle",price:60,desc:"Equip on any horse and right-click to ride!"},
-  {id:"tnt",title:"TNT",price:50,desc:"Place and right-click to ignite a 3-block explosion!"},
-  {id:"dingle phone",title:"Dingle Phone",price:120,desc:"Portable friend teleporter, border warp, PvP toggle & kill tracker"},
-  {id:"lucky block",title:"Lucky Block",price:45,desc:"Place & break for gems, loot, coins or surprise mobs!"},
-  {id:"lava bucket",title:"Lava Bucket",price:35,desc:"Place lava — mix with water for Obsidian or Cobblestone!"},
-  {id:"water bucket",title:"Water Bucket",price:30,desc:"Flowing physics water & fire extinguisher!"}
+  {id:"turbo cash register",title:"Turbo Cash Register",tier:"legendary",stat:"64🪙/s · Cap 2,000 · Max 3",price:120,taxRate:0.10,maxOwned:3,desc:"High-yield vault register with 60s anti-dupe protection and passive coin stream."},
+  {id:"architect bot",title:"Architect Mega Bot",tier:"mythic",stat:"Autonomous · Full Base + Vault",price:1800,taxRate:0.10,desc:"Master builder AI that erects every machine, mega storage hall, underground vault & farm base."},
+  {id:"player bot",title:"Field Companion Bot",tier:"rare",stat:"Autonomous · Mine / Craft / Build",price:75,taxRate:0.10,desc:"Deploys an active companion that mines ore, crafts gear, fights mobs & automates machines."},
+  {id:"dingle lucky block",title:"Sandbox Lucky Vault",tier:"epic",stat:"400🪙 Avg · 1.2% Jackpot 3k",price:500,taxRate:0.10,desc:"Break for guaranteed 400 Credits with a rare chance at a 2,000–3,000 Credit windfall."},
+  {id:"mob spawner",title:"Zombie Crypt Spawner",tier:"rare",stat:"12× Stack · Max 6 / World",price:220,taxRate:0.10,desc:"Forged dark-iron cage spawning stacked undead raiders for fast Credit farming."},
+  {id:"skeleton spawner",title:"Archer Ossuary Spawner",tier:"rare",stat:"40🪙 / Kill · 12× Stack",price:260,taxRate:0.10,desc:"Summons stacked armored bone archers with high-value drops and zero frame lag."},
+  {id:"creeper spawner",title:"Creeper Core Spawner",tier:"epic",stat:"200🪙 / Kill · 12× Stack",price:380,taxRate:0.10,desc:"High-stakes explosive spawner built for veteran arenas and rapid bounty income."},
+  {id:"spider spawner",title:"Venom Loom Spawner",tier:"rare",stat:"25🪙 / Kill · 12× Stack",price:240,taxRate:0.10,desc:"Releases stacked articulated spiders — ideal for enclosed XP & coin grinders."},
+  {id:"slime spawner",title:"Gelatin Core Spawner",tier:"rare",stat:"20🪙 / Kill · 12× Stack",price:220,taxRate:0.10,desc:"Spawns bouncing glowing slime stacks for effortless early-game bounty runs."},
+  {id:"angel spawner",title:"Seraph Sanctum Spawner",tier:"legendary",stat:"60🪙 / Kill · 12× Stack",price:360,taxRate:0.10,desc:"Calls down stacked celestial guardians with radiant armor and rich loot tables."},
+  {id:"bow",title:"Ranger Recurve Bow",tier:"starter",stat:"Ranged · Knockback Shot",price:60,desc:"Crisp long-range bow engineered for sky towers, boss kiting & Lucky Wars duels."},
+  {id:"lucky bow",title:"Starfall Lucky Bow",tier:"epic",stat:"High Velocity · Heavy Knockback",price:160,desc:"Overcharged gilded bow firing high-impact bolts across floating arena islands."},
+  {id:"arrow",title:"Steelhead Arrows (×16)",tier:"starter",stat:"Ammo · Pack of 16",price:25,qty:16,desc:"Balanced quiver bundle compatible with both Recurve and Starfall bows."},
+  {id:"hoe",title:"Cultivator Iron Hoe",tier:"starter",stat:"Tool · Tills Farmland",price:25,desc:"Prepares rich soil rows for fast indoor & outdoor stat-crop harvests."},
+  {id:"shadowflame blade",title:"Shadowflame Greatsword",tier:"epic",stat:"36+ DMG · Chaos Violet",price:180,desc:"Darkfire blade forged in obsidian flame — cuts clean through armored hordes."},
+  {id:"thunderstrike hammer",title:"Stormbreaker Warhammer",tier:"epic",stat:"42+ DMG · Heavy Cleave",price:240,desc:"Crackling lightning mallet that crushes bosses and sends raiders flying back."},
+  {id:"angelic halberd",title:"Radiant Seraph Halberd",tier:"legendary",stat:"48+ DMG · Reach Polearm",price:320,desc:"Sanctified sky-realm glaive tuned for duels against Archangel Spartos."},
+  {id:"voidwalker katana",title:"Voidwalker Odachi",tier:"epic",stat:"34+ DMG · Swift Edge",price:210,desc:"Ultra-thin void-tempered katana built for aggressive high-tempo PvP strikes."},
+  {id:"dingle banhammer",title:"Sovereign Banhammer",tier:"mythic",stat:"55+ DMG · Supreme Mallet",price:450,desc:"Colossal apex war-mallet delivering devastating shockwave damage every swing."},
+  {id:"dingle hoodie",title:"Runner's Fleet Cloak",tier:"rare",stat:"2× Speed · +Jump · Full Heal",price:50,desc:"Restores full HP and boosts sprint speed & leap height for 60 seconds."},
+  {id:"dingle cap",title:"Excavator Turbo Visor",tier:"rare",stat:"5× Mining · 60s Duration",price:75,desc:"Supercharges block breaking to 5× speed for deep cave & quarry blitzes."},
+  {id:"dingle mug",title:"Vitality Reserve Brew",tier:"starter",stat:"Full HP · 30s Regen",price:40,desc:"Instantly refills health and wraps you in steady restorative regeneration."},
+  {id:"dingle energy",title:"Skybolt Tonic",tier:"rare",stat:"Super Leap · Zero Fall DMG",price:90,desc:"45 seconds of gravity-defying hops with complete fall damage immunity."},
+  {id:"dingle trophy",title:"Royal Vault Relic",tier:"legendary",stat:"8 Dia · 8 Ruby · 8 Em · 16 Gold",price:150,desc:"Crack open this gilded relic to claim a massive cache of rare gems and ingots."},
+  {id:"saddle",title:"Cavalry War Saddle",tier:"starter",stat:"Mount Gear · Ride Horses",price:60,desc:"Fits any horse with crimson blanket, leather saddle & brass stirrups."},
+  {id:"tnt",title:"Blast Charge (TNT)",tier:"rare",stat:"3-Block Blast · Ignite Right-Click",price:50,desc:"Primed demolition block for mining shafts, traps, and dramatic explosions."},
+  {id:"dingle phone",title:"Sandbox Comm Link",tier:"epic",stat:"Warp · Border · PvP · Stats",price:120,desc:"Pocket tactical terminal for friend warps, border jumps, PvP toggle & K/D tracking."},
+  {id:"lucky block",title:"Mystery Cube",tier:"starter",stat:"Random Loot · Gems / Mobs",price:45,desc:"Smash to roll treasures, gear, Credits, or unexpected combat encounters."},
+  {id:"lava bucket",title:"Molten Magma Bucket",tier:"starter",stat:"Fluid · Mix for Obsidian",price:35,desc:"Pour churning animated lava — meet water to forge Cobblestone or Obsidian."},
+  {id:"water bucket",title:"Spring Water Bucket",tier:"starter",stat:"Fluid · Extinguishes Fire",price:30,desc:"Pour realistic flowing water with wave crests, caustics & fire protection."}
 ];
 const SHOP_FOODS=[
-  {id:"steak",title:"Grilled Steak",price:22,heal:38,hunger:45,desc:"Hearty steak (+38 HP, +45 Hunger)"},
-  {id:"cooked porkchop",title:"Cooked Porkchop",price:20,heal:35,hunger:42,desc:"Savory porkchop (+35 HP, +42 Hunger)"},
-  {id:"burger",title:"Dingle Burger",price:28,heal:45,hunger:55,desc:"Classic stacked burger (+45 HP, +55 Hunger)"},
-  {id:"pizza slice",title:"Pizza Slice",price:25,heal:40,hunger:48,desc:"Cheesy slice (+40 HP, +48 Hunger)"},
-  {id:"sushi roll",title:"Sushi Roll",price:30,heal:42,hunger:40,buff:"speed",desc:"Fresh roll (+42 HP + Speed buff!)"},
-  {id:"taco",title:"Crunchy Taco",price:22,heal:32,hunger:45,desc:"Spicy taco (+32 HP, +45 Hunger)"},
-  {id:"ice cream",title:"Ice Cream",price:20,heal:28,hunger:25,buff:"regen",desc:"Cold treat (+28 HP + Regen!)"},
-  {id:"golden donut",title:"Golden Donut",price:95,heal:60,hunger:60,buff:"leap",desc:"Rare stat food (+3 Combat XP, Leap buff!)"},
-  {id:"bread",title:"Warm Bread",price:20,heal:24,hunger:36,desc:"Fresh baked loaf (+24 HP, +36 Hunger)"},
-  {id:"golden apple",title:"Golden Apple",price:65,heal:75,hunger:65,buff:"regen",desc:"Legendary apple (+75 HP + Regen!)"},
-  {id:"wheat seeds",title:"Wheat Seeds (×4)",price:20,qty:4,desc:"Plant on Farmland — grows indoors & outdoors!"},
-  {id:"carrot seeds",title:"Carrot Seeds (×4)",price:20,qty:4,desc:"Plant on Farmland — grows indoors & outdoors!"},
-  {id:"titan seed",title:"Titan Seed (×2)",price:55,qty:2,desc:"Grows Titan Fruit (+2 Combat XP permanently!)"},
-  {id:"frostberry seed",title:"Frostberry Seed (×2)",price:48,qty:2,desc:"Grows Frostberry (+1 Combat XP + Speed!)"},
-  {id:"embercorn seed",title:"Embercorn Seed (×2)",price:55,qty:2,desc:"Grows Embercorn (+2 Combat XP + Mine!)"}
+  {id:"steak",title:"Seared Prime Steak",tier:"starter",stat:"+38 HP · +45 Hunger",price:22,heal:38,hunger:45,desc:"Flame-grilled cut for sturdy exploration and cavern runs."},
+  {id:"cooked porkchop",title:"Smoked Porkchop",tier:"starter",stat:"+35 HP · +42 Hunger",price:20,heal:35,hunger:42,desc:"Rich campfire roast that keeps stamina topped up on the move."},
+  {id:"burger",title:"Sandbox Double Stack",tier:"rare",stat:"+45 HP · +55 Hunger",price:28,heal:45,hunger:55,desc:"Loaded two-tier tavern burger crafted for long dungeon delves."},
+  {id:"pizza slice",title:"Wood-Fired Slice",tier:"starter",stat:"+40 HP · +48 Hunger",price:25,heal:40,hunger:48,desc:"Crisp bubbling slice delivering balanced health and hunger recovery."},
+  {id:"sushi roll",title:"Stormfin Sushi Roll",tier:"rare",stat:"+42 HP · Speed Buff",price:30,heal:42,hunger:40,buff:"speed",desc:"Chilled artisan roll granting a brisk movement speed surge."},
+  {id:"taco",title:"Ember Spice Taco",tier:"starter",stat:"+32 HP · +45 Hunger",price:22,heal:32,hunger:45,desc:"Crunchy street ration seasoned for quick mid-fight refills."},
+  {id:"ice cream",title:"Frostpeak Gelato",tier:"starter",stat:"+28 HP · Regen Buff",price:20,heal:28,hunger:25,buff:"regen",desc:"Cool mountain scoop that eases wounds with gentle regeneration."},
+  {id:"golden donut",title:"Gilded Crown Donut",tier:"legendary",stat:"+60 HP · +3 XP · Leap",price:95,heal:60,hunger:60,buff:"leap",desc:"Rare confection granting permanent Combat XP and high-jump agility."},
+  {id:"bread",title:"Hearthstone Loaf",tier:"starter",stat:"+24 HP · +36 Hunger",price:20,heal:24,hunger:36,desc:"Warm crusty staple baked fresh for starter survival kits."},
+  {id:"golden apple",title:"Solar Golden Apple",tier:"epic",stat:"+75 HP · +65 Hunger · Regen",price:65,heal:75,hunger:65,buff:"regen",desc:"Luminous orchard relic prized before boss raids and PvP duels."},
+  {id:"wheat seeds",title:"Wheat Seed Pouch (×4)",tier:"starter",stat:"Crop · Indoor & Outdoor",price:20,qty:4,desc:"Fast-sprouting grain seeds ready for any tilled farmland row."},
+  {id:"carrot seeds",title:"Carrot Seed Pouch (×4)",tier:"starter",stat:"Crop · Indoor & Outdoor",price:20,qty:4,desc:"Reliable root crop for sustainable underground base farms."},
+  {id:"titan seed",title:"Titan Fruit Seed (×2)",tier:"epic",stat:"Grows +2 Permanent XP",price:55,qty:2,desc:"Rare golden harvest boosting Combat XP every time you feast."},
+  {id:"frostberry seed",title:"Frostberry Seed (×2)",tier:"rare",stat:"Grows +1 XP · Speed",price:48,qty:2,desc:"Glowing arctic vine that yields brisk speed-boosting berries."},
+  {id:"embercorn seed",title:"Embercorn Seed (×2)",tier:"epic",stat:"Grows +2 XP · Mine Buff",price:55,qty:2,desc:"Volcanic grain prized by miners for permanent XP and haste."}
 ];
 for(const sf of SHOP_FOODS){
   if(sf.heal&&!(sf.id in HEAL)){HEAL[sf.id]=sf.heal;HUNGER_GAIN[sf.id]=sf.hunger||30}
@@ -8061,25 +8395,25 @@ for(const sf of SHOP_FOODS){
 const getTaxRate=(tab,item)=>(item&&typeof item.taxRate==="number")?item.taxRate:(tab==="food"?0.05:tab==="items"?0.08:0.10);
 const calcTaxedPrice=(base,rate)=>{const b=Math.max(0,Math.round(Number(base)||0));const tax=b>0?Math.max(1,Math.round(b*rate)):0;return{base:b,tax,total:b+tax}};
 const MARKET_CAPES=[
-  {id:"dingle_classic",title:"Official Dingle Cape",price:400,color:"#ffd23a",desc:"Iconic golden Dingle banner worn in 3rd-person & multiplayer"},
-  {id:"obsidian_cloak",title:"Obsidian Night Cloak",price:650,color:"#2a2b3d",desc:"Sleek volcanic darkcloak favored by stealth raiders"},
-  {id:"emerald_royal",title:"Royal Emerald Drape",price:900,color:"#29c76b",desc:"Aristocratic woven green cape for veteran builders"},
-  {id:"angel_wings_cape",title:"Celestial Seraph Cape",price:1200,color:"#f5f7ff",desc:"Radiant Heaven-forged cloak worn by Angel's Realm champions"},
-  {id:"spartos_cape",title:"Spartos Exclusive Cape",price:2500,color:"#dc2656",desc:"Ultra-exclusive crimson & gold war-banner of Archangel Spartos"}
+  {id:"dingle_classic",title:"Founders Gold Standard",tier:"rare",stat:"Cosmetic · 3P & Multiplayer",price:400,color:"#ffd23a",desc:"Polished sunburst banner signifying early Sandbox Land explorers."},
+  {id:"obsidian_cloak",title:"Obsidian Shadow Mantle",tier:"epic",stat:"Cosmetic · Stealth Drape",price:650,color:"#2a2b3d",desc:"Volcanic matte-slate cloak tailored for night raiders and duelists."},
+  {id:"emerald_royal",title:"Emerald Crown Mantle",tier:"epic",stat:"Cosmetic · Royal Weave",price:900,color:"#10b981",desc:"Rich jewel-toned drape worn by veteran builders and guild leads."},
+  {id:"angel_wings_cape",title:"Seraphim Sky Mantle",tier:"legendary",stat:"Cosmetic · Angel's Realm",price:1200,color:"#f5f7ff",desc:"Luminous ivory cloak forged above the clouds for sky-realm champions."},
+  {id:"spartos_cape",title:"War-Banner of Spartos",tier:"mythic",stat:"Cosmetic · Ultra Exclusive",price:2500,color:"#e11d48",desc:"Crimson-and-gold archangel war mantle prized across every server."}
 ];
 const MARKET_SKINS=[
-  {id:"obsidian_hd",title:"Obsidian HD (128)",price:60,desc:"High-res 128×128 dark armored knight skin"},
-  {id:"dingle_hd",title:"Dingle Exec (128)",price:80,desc:"Executive navy suit & golden D emblem (128×128)"},
-  {id:"cobalt",title:"Frost Warden",price:40,desc:"Icy royal tunic with frost-blue headband"},
-  {id:"emerald",title:"Moss Druid",price:40,desc:"Woodland survival ranger cloak"},
-  {id:"coral",title:"Ember Smith",price:45,desc:"Volcanic forge master attire"}
+  {id:"obsidian_hd",title:"Obsidian Knight (128)",tier:"epic",stat:"128×128 HD · Classic Tile",price:60,desc:"Sharp high-res dark-plate knight armor retaining classic character scale."},
+  {id:"dingle_hd",title:"Executive Crest (128)",tier:"legendary",stat:"128×128 HD · Classic Tile",price:80,desc:"Tailored obsidian-navy blazer with gold trim & crisp emblem."},
+  {id:"cobalt",title:"Frost Warden",tier:"rare",stat:"64×64 Skin · Classic Tile",price:40,desc:"Glacial tunic with sapphire headband built for tundra expeditions."},
+  {id:"emerald",title:"Moss Ranger",tier:"rare",stat:"64×64 Skin · Classic Tile",price:40,desc:"Woodland survival cloak blended for lush forest campaigns."},
+  {id:"coral",title:"Ember Forgemaster",tier:"rare",stat:"64×64 Skin · Classic Tile",price:45,desc:"Crimson forge-smith armor tempered beside deep cavern lava pools."}
 ];
 const TEXTURE_PACKS=[
-  {id:"default",title:"Classic Dingle",price:0,desc:"Original crisp Dingle Craft voxel palette",sw:["#5fc24a","#9a6438","#8d949e","#3b8fe0"]},
-  {id:"medieval",title:"Medieval Kingdom",price:60,desc:"Castle stone, dark oak timber & rich moss",sw:["#6b8e36","#4d321c","#7a7468","#8b4032"]},
-  {id:"cyber",title:"Neon Cyber",price:85,desc:"Electric cyan water, neon mint grass & dark slate",sw:["#18f2b8","#28224a","#202842","#d946ef"]},
-  {id:"frost",title:"Frost Kingdom",price:70,desc:"Glacial slate stone, pale tundra & bright ice",sw:["#d6eeff","#7a92ab","#8ca4be","#4ac6ff"]},
-  {id:"volcanic",title:"Volcanic Ember",price:75,desc:"Charred basalt, crimson ash & ember foliage",sw:["#a83820","#4c2a24","#3c3538","#d9601a"]}
+  {id:"default",title:"Vibrant Classic",tier:"starter",stat:"Default · Free",price:0,desc:"Lush Sandbox Land palette balanced for vibrant sunlit shaders & flowing water.",sw:["#57cb4a","#966035","#8a929e","#2894ea"]},
+  {id:"medieval",title:"Kingdom Citadel",tier:"rare",stat:"Full Atlas · Castle Palette",price:60,desc:"Weathered keep stone, rich dark timber, moss turf & warm brick.",sw:["#6b8e36","#4d321c","#7a7468","#8b4032"]},
+  {id:"cyber",title:"Neon Gridwave",tier:"epic",stat:"Full Atlas · Synth Palette",price:85,desc:"Electric mint grass, deep slate masonry, luminous cyan water & neon glow.",sw:["#18f2b8","#28224a","#202842","#d946ef"]},
+  {id:"frost",title:"Glacial Frontier",tier:"rare",stat:"Full Atlas · Tundra Palette",price:70,desc:"Frozen slate, bright powder drifts, pale timber & crystalline rivers.",sw:["#d6eeff","#7a92ab","#8ca4be","#4ac6ff"]},
+  {id:"volcanic",title:"Ember Caldera",tier:"epic",stat:"Full Atlas · Magma Palette",price:75,desc:"Scorched basalt, ash soil, obsidian peaks & glowing amber veins.",sw:["#a83820","#4c2a24","#3c3538","#d9601a"]}
 ];
 const buffs={speed:0,mine:0,regen:0,leap:0};
 let shopTab="items";
@@ -8162,6 +8496,35 @@ async function buyMarketplaceAsset(kind,id,price){
   saveCfg();
   return true;
 }
+function tierLabel(t){const k=(t||"starter").toLowerCase();return k.charAt(0).toUpperCase()+k.slice(1)}
+function makeTierIcon(imgOrEl,tier){
+  const box=document.createElement("div");
+  box.className="merch-icon-box";
+  if(imgOrEl)box.append(imgOrEl);
+  return box;
+}
+function renderShopFeatured(coins){
+  const fEl=$("shopFeatured");if(!fEl)return;
+  fEl.textContent="";
+  const spotItem=DINGLE_MERCH.find(i=>i.id==="dingle banhammer")||DINGLE_MERCH[0];
+  const {base,tax,total}=calcTaxedPrice(spotItem.price,getTaxRate("items",spotItem));
+  const ic=document.createElement("div");ic.className="shop-featured-icon";
+  const im=document.createElement("img");im.src=icon(spotItem.id);im.alt=spotItem.title;ic.append(im);
+  const cp=document.createElement("div");cp.className="shop-featured-copy";
+  const kick=document.createElement("span");kick.className="shop-featured-kicker";kick.textContent="Featured Relic · Mythic";
+  const ttl=document.createElement("b");ttl.textContent=spotItem.title;
+  const sm=document.createElement("small");sm.textContent=`${spotItem.stat} — ${spotItem.desc}`;
+  cp.append(kick,ttl,sm);
+  fEl.append(ic,cp);
+  const b=btn(fEl,`Buy ${base} + ${tax} 🪙`,async()=>{
+    if(getPlayerCoins()<total){say(`Need ${total}🪙 (${base} + ${tax} tax)!`);return}
+    const ok=await buyMarketplaceAsset("item",spotItem.id,total);
+    if(!ok)return;
+    vrEnsureWorldLoaded();add(spotItem.id,1);sfxCraft();renderShop();
+    say(`Equipped ${spotItem.title} (${total}🪙 incl. tax)!`);
+  },"merch-buy");
+  if(coins<total)b.disabled=true;
+}
 function renderShop(){
   const coins=getPlayerCoins();
   $("shopCoins").textContent=coins;
@@ -8171,20 +8534,30 @@ function renderShop(){
   if($("shopTabCapes"))$("shopTabCapes").classList.toggle("active",shopTab==="capes");
   $("shopTabSkins").classList.toggle("active",shopTab==="skins");
   $("shopTabPacks").classList.toggle("active",shopTab==="packs");
+  renderShopFeatured(coins);
+  const qEl=$("shopSearch");
+  const query=qEl?(qEl.value||"").trim().toLowerCase():"";
+  const matches=(title,desc,stat,tier)=>!query||(`${title} ${desc||""} ${stat||""} ${tier||""}`).toLowerCase().includes(query);
   const g=$("shopGrid");g.textContent="";
+  let shown=0;
   if(shopTab==="items"||shopTab==="food"){
     const allShop=shopTab==="food"?SHOP_FOODS:[...DINGLE_MERCH,...customModItems.values()];
     for(const item of allShop){
+      if(!matches(item.title,item.desc,item.stat,item.tier))continue;
+      shown++;
+      const tier=(item.tier||"starter").toLowerCase();
       const rate=getTaxRate(shopTab,item);
       const {base,tax,total}=calcTaxedPrice(Math.max(16,Number(item.price)||25),rate);
       const isTurboLimit=item.id==="turbo cash register"&&(cfg.specialRegistersBought|0)>=3;
-      const card=document.createElement("div");card.className="merch-card"+(isTurboLimit?" owned":"");
+      const card=document.createElement("div");card.className=`merch-card tier-${tier}`+(isTurboLimit?" owned":"");
       const img=document.createElement("img");img.src=icon(item.id);img.alt=item.title;
       const info=document.createElement("div");info.className="merch-info";
       const ttl=document.createElement("b");ttl.textContent=item.title+(item.custom?" [JS]":"")+(item.id==="turbo cash register"?` (${cfg.specialRegistersBought|0}/3)`:"");
+      const meta=document.createElement("div");meta.className=`merch-meta t-${tier}`;
+      meta.textContent=`${tierLabel(tier)}${item.stat?" · "+item.stat:""}`;
       const desc=document.createElement("small");desc.textContent=item.desc||"Custom JS Item";
-      info.append(ttl,desc);card.append(img,info);
-      const b=btn(card,isTurboLimit?"Max 3/3 Owned":`Buy ${base}+${tax}🪙 tax`,async()=>{
+      info.append(ttl,meta,desc);card.append(makeTierIcon(img,tier),info);
+      const b=btn(card,isTurboLimit?"Max 3/3 Owned":`${base}+${tax}🪙 tax`,async()=>{
         if(isTurboLimit){say("Max 3 Turbo Cash Registers allowed!");return}
         if(getPlayerCoins()<total){say(`Need ${total}🪙 (${base} + ${tax} tax)!`);return}
         const ok=await buyMarketplaceAsset("item",item.id,total);
@@ -8199,15 +8572,18 @@ function renderShop(){
   }else if(shopTab==="bots"){
     const cap=maxBotsAllowed();
     for(const role of Object.values(BOT_ROLES)){
-      const card=document.createElement("div");card.className="merch-card";
+      if(!matches(role.title,role.desc,"autonomous","epic"))continue;
+      shown++;
+      const card=document.createElement("div");card.className="merch-card tier-epic";
       const img=document.createElement("img");img.src=icon(role.id==="architect"?"architect bot":"player bot");img.alt=role.title;
       const info=document.createElement("div");info.className="merch-info";
       const ttl=document.createElement("b");ttl.textContent=role.title;
+      const meta=document.createElement("div");meta.className="merch-meta t-epic";meta.textContent="Autonomous · AI Companion";
       const desc=document.createElement("small");desc.textContent=role.desc;
-      info.append(ttl,desc);card.append(img,info);
+      info.append(ttl,meta,desc);card.append(makeTierIcon(img,"epic"),info);
       const isFree=(inWorld&&creative);
       const {base,tax,total}=calcTaxedPrice(isFree?0:role.price,getTaxRate("bots"));
-      const b=btn(card,isFree?"Spawn Bot":`Spawn ${base}+${tax}🪙 tax`,async()=>{
+      const b=btn(card,isFree?"Spawn Bot":`Spawn ${base}+${tax}🪙`,async()=>{
         if(playerBots.length>=cap){say(`Bot limit (${cap}) reached! Dismiss one below first.`);return}
         if(total>0){
           if(getPlayerCoins()<total){say(`Need ${total}🪙 (${base} + ${tax} tax)!`);return}
@@ -8229,7 +8605,7 @@ function renderShop(){
     if(!playerBots.length){
       const empty=document.createElement("div");
       empty.className="modal-sub";empty.style.gridColumn="1/-1";
-      empty.textContent="No bots spawned yet — spawn one above or craft a Player Bot in Essentials!";
+      empty.textContent="No bots spawned yet — deploy one above or craft a Field Companion Bot in Essentials.";
       g.append(empty);
     }else{
       const baseLen=getBotBaseOps().length,machLen=getBotMachOps().length;
@@ -8239,7 +8615,7 @@ function renderShop(){
         const prev=document.createElement("canvas");prev.width=44;prev.height=44;prev.style.cssText="border-radius:8px;background:#111827;border:1px solid rgba(255,255,255,0.16);flex-shrink:0";
         drawSkinPreview(prev,bot.skinId||"cobalt");
         const info=document.createElement("div");info.className="merch-info";
-        const ttl=document.createElement("b");ttl.textContent=`🤖 ${bot.name} (${bot.kills}⚔ · ${bot.blocksPlaced}🧱)`;
+        const ttl=document.createElement("b");ttl.textContent=`${bot.name} (${bot.kills}⚔ · ${bot.blocksPlaced}🧱)`;
         const dist=Math.round(Math.hypot(bot.x-P.x,bot.z-P.z));
         const bPct=Math.round((Math.min(baseLen,bot.baseStep)/baseLen)*100);
         const mCnt=Math.min(machLen,bot.machStep);
@@ -8253,24 +8629,30 @@ function renderShop(){
         g.append(card);
       }
     }
+    shown=Math.max(shown,1);
   }else if(shopTab==="capes"){
     const owned=getOwnedCapes();
     for(const cp of MARKET_CAPES){
+      if(!matches(cp.title,cp.desc,cp.stat,cp.tier))continue;
+      shown++;
+      const tier=(cp.tier||"rare").toLowerCase();
       const has=owned.includes(cp.id);
       const active=cfg.capeId===cp.id;
       const {base,tax,total}=calcTaxedPrice(cp.price,getTaxRate("capes"));
-      const card=document.createElement("div");card.className="merch-card"+(has?" owned":"");
+      const card=document.createElement("div");card.className=`merch-card tier-${tier}`+(has?" owned":"");
       const sw=document.createElement("div");sw.className="pack-swatch";
-      sw.style.cssText=`background:${cp.color};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000`;
+      sw.style.cssText=`background:linear-gradient(155deg,${cp.color},rgba(12,16,28,0.85));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.75)`;
       sw.textContent="🛡";
       const info=document.createElement("div");info.className="merch-info";
       const ttl=document.createElement("b");ttl.textContent=cp.title;
+      const meta=document.createElement("div");meta.className=`merch-meta t-${tier}`;
+      meta.textContent=`${tierLabel(tier)}${cp.stat?" · "+cp.stat:""}`;
       const desc=document.createElement("small");desc.textContent=cp.desc;
-      info.append(ttl,desc);card.append(sw,info);
+      info.append(ttl,meta,desc);card.append(sw,info);
       if(has){
         btn(card,active?"Unequip":"Equip",()=>{cfg.capeId=active?"":cp.id;saveCfg();renderShop();say(active?"Unequipped cape":"Equipped "+cp.title)},active?"sec":"green");
       }else{
-        const b=btn(card,`Buy ${base}+${tax}🪙 tax`,async()=>{
+        const b=btn(card,`${base}+${tax}🪙 tax`,async()=>{
           const ok=await buyMarketplaceAsset("cape",cp.id,total);
           if(!ok)return;
           cfg.capeId=cp.id;saveCfg();renderShop();sfxCraft();say(`Unlocked & equipped ${cp.title} (${total}🪙 incl. tax)!`);
@@ -8282,20 +8664,25 @@ function renderShop(){
   }else if(shopTab==="skins"){
     const owned=getOwnedSkins();
     for(const sk of MARKET_SKINS){
+      if(!matches(sk.title,sk.desc,sk.stat,sk.tier))continue;
+      shown++;
+      const tier=(sk.tier||"rare").toLowerCase();
       const has=owned.includes(sk.id);
       const active=cfg.skinId===sk.id;
       const {base,tax,total}=calcTaxedPrice(sk.price,getTaxRate("skins"));
-      const card=document.createElement("div");card.className="merch-card"+(has?" owned":"");
+      const card=document.createElement("div");card.className=`merch-card tier-${tier}`+(has?" owned":"");
       const prev=document.createElement("canvas");prev.width=44;prev.height=44;prev.style.cssText="border-radius:8px;background:#111827;border:1px solid rgba(255,255,255,0.16);flex-shrink:0";
       drawSkinPreview(prev,sk.id);
       const info=document.createElement("div");info.className="merch-info";
       const ttl=document.createElement("b");ttl.textContent=sk.title;
+      const meta=document.createElement("div");meta.className=`merch-meta t-${tier}`;
+      meta.textContent=`${tierLabel(tier)}${sk.stat?" · "+sk.stat:""}`;
       const desc=document.createElement("small");desc.textContent=sk.desc;
-      info.append(ttl,desc);card.append(prev,info);
+      info.append(ttl,meta,desc);card.append(prev,info);
       if(has){
         btn(card,active?"Equipped":"Equip",()=>{cfg.skinId=sk.id;saveCfg();renderSkins();renderShop();say("Equipped "+sk.title)},active?"sec":"green");
       }else{
-        const b=btn(card,`Buy ${base}+${tax}🪙 tax`,async()=>{
+        const b=btn(card,`${base}+${tax}🪙 tax`,async()=>{
           const ok=await buyMarketplaceAsset("skin",sk.id,total);
           if(!ok)return;
           cfg.skinId=sk.id;saveCfg();renderSkins();renderShop();sfxCraft();say(`Unlocked & equipped ${sk.title} (${total}🪙 incl. tax)!`);
@@ -8307,20 +8694,25 @@ function renderShop(){
   }else{
     const owned=getOwnedPacks();
     for(const pk of TEXTURE_PACKS){
+      if(!matches(pk.title,pk.desc,pk.stat,pk.tier))continue;
+      shown++;
+      const tier=(pk.tier||"starter").toLowerCase();
       const has=pk.price===0||owned.includes(pk.id);
       const active=cfg.activePack===pk.id;
-      const card=document.createElement("div");card.className="merch-card"+(has?" owned":"");
+      const card=document.createElement("div");card.className=`merch-card tier-${tier}`+(has?" owned":"");
       const sw=document.createElement("div");sw.className="pack-swatch";
       sw.innerHTML=pk.sw.map(c=>`<i style="background:${c}"></i>`).join("");
       const info=document.createElement("div");info.className="merch-info";
       const ttl=document.createElement("b");ttl.textContent=pk.title;
+      const meta=document.createElement("div");meta.className=`merch-meta t-${tier}`;
+      meta.textContent=`${tierLabel(tier)}${pk.stat?" · "+pk.stat:""}`;
       const desc=document.createElement("small");desc.textContent=pk.desc;
-      info.append(ttl,desc);card.append(sw,info);
+      info.append(ttl,meta,desc);card.append(sw,info);
       if(has){
         btn(card,active?"Active":"Apply",()=>{applyTexturePack(pk.id);renderShop()},active?"sec":"green");
       }else{
         const {base,tax,total}=calcTaxedPrice(pk.price,getTaxRate("packs"));
-        const b=btn(card,`Buy ${base}+${tax}🪙 tax`,async()=>{
+        const b=btn(card,`${base}+${tax}🪙 tax`,async()=>{
           const ok=await buyMarketplaceAsset("pack",pk.id,total);
           if(!ok)return;
           applyTexturePack(pk.id);renderShop();say(`Unlocked & applied ${pk.title} (${total}🪙 incl. tax)!`);
@@ -8329,6 +8721,12 @@ function renderShop(){
       }
       g.append(card);
     }
+  }
+  if(!shown){
+    const empty=document.createElement("div");
+    empty.className="shop-empty";
+    empty.textContent=`No items match “${qEl.value.trim()}” in this tab.`;
+    g.append(empty);
   }
 }
 
@@ -8658,6 +9056,7 @@ if($("shopTabBots"))$("shopTabBots").onclick=()=>{shopTab="bots";sfxUi();renderS
 if($("shopTabCapes"))$("shopTabCapes").onclick=()=>{shopTab="capes";sfxUi();renderShop()};
 $("shopTabSkins").onclick=()=>{shopTab="skins";sfxUi();renderShop()};
 $("shopTabPacks").onclick=()=>{shopTab="packs";sfxUi();renderShop()};
+if($("shopSearch"))$("shopSearch").oninput=()=>renderShop();
 
 /* Device Selector + Steam Deck Gamepad API Support */
 const DEVICE_MODES=[["auto","Auto"],["pc","PC"],["mobile","Mobile"],["steamdeck","Steam Deck"],["vr","VR"]];
@@ -8860,7 +9259,7 @@ function renderSkins(){
     b.onclick=()=>{
       if(locked){
         shopTab="skins";sfxUi();show("shop");renderShop();
-        say(`Unlock ${sk.name} in Dingle's Marketplace!`);
+        say(`Unlock ${sk.name} in the Sandbox Land Marketplace!`);
         return;
       }
       cfg.skinId=sk.id;saveCfg();renderSkins();sfxUi();say("Skin: "+sk.name);
@@ -9470,7 +9869,7 @@ async function ensureUserProfile(user) {
     usernameLower: lower,
     avatarUrl: "preset:knight",
     description: "",
-    aboutMe: "New Dingle Craft survivor",
+    aboutMe: "New Sandbox Land explorer",
     coins: 1000,
     kills: 0,
     pvpKills: 0,

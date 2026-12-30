@@ -1,0 +1,60 @@
+name: Build & Release Sandbox Land v2.0.0
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-sandbox-land:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Embed full compiled Sandbox Land build into Android assets
+        run: |
+          mkdir -p android-sandbox-land/app/src/main/assets
+          cp DingleCraft-Compiled.html android-sandbox-land/app/src/main/assets/index.html
+
+      - name: Build Sandbox Land v2.0.0 Fullscreen APK
+        working-directory: android-sandbox-land
+        run: |
+          gradle assembleRelease \
+            -PappVersionCode=200 \
+            -PappVersionName=2.0.0
+          mv app/build/outputs/apk/release/app-release.apk "../SandboxLand-v2.0.0.apk"
+
+      - name: Render release notes with icon URL
+        run: |
+          sed -e "s|__REPO__|${GITHUB_REPOSITORY}|g" \
+              -e "s|__BRANCH__|${GITHUB_REF_NAME}|g" \
+              releases/sandbox-land-v2.0.0.md > /tmp/sandbox-land-release-body.md
+
+      - name: Publish Sandbox Land v2.0.0 Release (Separate Category)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sandbox-land-v2.0.0
+          name: "Sandbox Land v2.0.0 — Full 3D Vibrant Visuals & Complete Overhaul"
+          body_path: /tmp/sandbox-land-release-body.md
+          prerelease: false
+          make_latest: "true"
+          files: |
+            SandboxLand-v2.0.0.apk
+            releases/sandbox-land-icon.png
+            DingleCraft-Compiled.html
+            DingleCraft-Compiled.html.gz
