@@ -1550,7 +1550,7 @@ body.dev-steamdeck .deck-hint{display:block}
     <div class="modal-head">
       <div>
         <h2>Select World</h2>
-        <div class="modal-sub">Survival, Hardcore &amp; Creative · Classic, One Block, Skyblock &amp; PvP Arena</div>
+        <div class="modal-sub">Survival, Hardcore &amp; Creative · Classic, One Block, Skyblock, Sky Factory, Lucky Wars, PvP SMP &amp; Arena</div>
       </div>
       <button id="worldsBack" class="sec">Back</button>
     </div>
@@ -7851,7 +7851,7 @@ $("exportSingleBtn").onclick=async()=>{
   try{
     let blob=null;
     if(/^https?:/.test(location.protocol)){
-      const res=await fetch("/DingleCraft-Compiled.html",{cache:"no-store"});
+      const res=await fetch("/DingleCraft-Compiled.html?download=1&t="+Date.now(),{cache:"no-store"});
       if(res.ok)blob=await res.blob();
     }
     if(!blob)blob=new Blob(["<!doctype html>\n"+document.documentElement.outerHTML],{type:"text/html;charset=utf-8"});

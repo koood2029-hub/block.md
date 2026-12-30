@@ -51,6 +51,11 @@ jsBlocks.forEach((block, i) => {
   compiled = compiled.replace(`__SCRIPT_TOKEN_${i}__`, () => block);
 });
 
+const builtAt = new Date().toISOString();
+if (compiled.includes('</head>')) {
+  compiled = compiled.replace('</head>', `<meta name="build-updated" content="${builtAt}"></head>`);
+}
+
 const compiledBytes = Buffer.byteLength(compiled, 'utf8');
 const gzipBuf = zlib.gzipSync(Buffer.from(compiled, 'utf8'), { level: 9 });
 
