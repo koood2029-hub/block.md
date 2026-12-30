@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+def verCode = project.hasProperty('appVersionCode') ? project.property('appVersionCode').toInteger() : 120
+def verName = project.hasProperty('appVersionName') ? project.property('appVersionName').toString() : '1.2.0'
+
+android {
+    namespace 'com.dinglecraft.buildx'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.dinglecraft.buildx'
+        minSdk 24
+        targetSdk 34
+        versionCode verCode
+        versionName verName
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            // Uses debug signing if no custom release keystore is supplied in CI
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
