@@ -2125,7 +2125,28 @@ body.dev-steamdeck .deck-hint{display:block}
 "use strict";
 const $=id=>document.getElementById(id);
 const cv=$("c");
-const gl=cv.getContext("webgl",{antialias:false,preserveDrawingBuffer:false,alpha:false,powerPreference:"high-performance",xrCompatible:true});
+function createWebGLContext(canvas){
+  const tries=[
+    ["webgl",{antialias:false,preserveDrawingBuffer:false,alpha:false,powerPreference:"high-performance",xrCompatible:true}],
+    ["webgl",{antialias:false,preserveDrawingBuffer:false,alpha:false,powerPreference:"default"}],
+    ["webgl",{antialias:false,alpha:false}],
+    ["webgl"],
+    ["experimental-webgl"]
+  ];
+  for(const [type,opts] of tries){
+    try{
+      const ctx=opts?canvas.getContext(type,opts):canvas.getContext(type);
+      if(ctx)return ctx;
+    }catch(e){}
+  }
+  return null;
+}
+const gl=createWebGLContext(cv);
+let glLost=!gl;
+if(!gl){
+  const nj=$("nojs");
+  if(nj)nj.textContent="WebGL is unavailable or disabled on this device/browser. Enable hardware acceleration or try Chrome, Safari, or Edge.";
+}
 
 /* --------------------------------------------------------------------------
  * Configuration & Persistent World Slots (3 slots + legacy migration)
@@ -2145,7 +2166,7 @@ const URL_PARAMS=(typeof location!=="undefined")?new URLSearchParams(location.se
 let cfg={
   dist:4,res:1,sens:3,skin:"#e8b48a",
   mute:false,
-  auto:matchMedia("(pointer:coarse)").matches,
+  auto:typeof matchMedia==="function"&&matchMedia("(pointer:coarse)").matches,
   coords:false,
   bob:true,
   fpsChart:true,
@@ -3005,26 +3026,45 @@ function buildAtlas(){for(const i of[...B.keys(),200,201,202,203,204,205,210,211
 /* --------------------------------------------------------------------------
  * WebGL Shaders (Sky backdrop + World voxel program)
  * -------------------------------------------------------------------------- */
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+function sh(t,s){
+  if(!gl)return null;
+  const o=gl.createShader(t);
+  if(!o)return null;
+  gl.shaderSource(o,s);
+  gl.compileShader(o);
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){
+    console.warn("Shader compile warning:",gl.getShaderInfoLog(o));
+  }
+  return o;
+}
 
 /* Sky gradient rendered in WebGL so canvas.captureStream() captures real sky */
-const skyPg=gl.createProgram();
-gl.attachShader(skyPg,sh(35633,"attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.9999,1.);}"));
-gl.attachShader(skyPg,sh(35632,"precision mediump float;varying vec2 v;uniform vec3 topC,horC;uniform float hz;void main(){float t=smoothstep(hz-0.55,hz+0.12,v.y);vec3 c=mix(horC,topC,t);gl_FragColor=vec4(c,1.);}"));
-gl.linkProgram(skyPg);
-const sBuf=gl.createBuffer();gl.bindBuffer(34962,sBuf);gl.bufferData(34962,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),35044);
-const sLocP=gl.getAttribLocation(skyPg,"p");
-const sTop=gl.getUniformLocation(skyPg,"topC"),sHor=gl.getUniformLocation(skyPg,"horC"),sHz=gl.getUniformLocation(skyPg,"hz");
-
+let skyPg=null,sBuf=null,sLocP=-1,sTop=null,sHor=null,sHz=null;
 /* Main voxel program (with chunk-local floating-origin offset for 5M x 5M precision!) */
-const pg=gl.createProgram();
-gl.attachShader(pg,sh(35633,"attribute vec3 p,c;attribute float a;attribute vec2 uv;uniform mat4 m;uniform vec3 e;uniform vec2 off;uniform float t;varying vec3 v;varying vec2 x;varying float d,q;void main(){vec3 s=vec3(p.x+off.x,p.y,p.z+off.y);if(mod(a,16.)==9.)s.y+=sin(t*2.+s.x+s.z*.7)*.07-.1;gl_Position=m*vec4(s,1.);v=c;x=uv+(mod(a,16.)==9.?vec2(sin(t*.7)*.0004,0.):vec2(0.));q=a;d=distance(s.xz,e.xz);}"));
-gl.attachShader(pg,sh(35632,"precision mediump float;uniform float f,l;uniform vec3 k;uniform sampler2D s;varying vec3 v;varying vec2 x;varying float d,q;void main(){vec4 T=texture2D(s,x);if(T.a<.5)discard;vec3 c=v.r>1.5?v-2.:v;c*=T.rgb;if(v.r<=1.5)c*=q>15.5?vec3(.6,.56,.52):mix(vec3(.28,.34,.6),vec3(1.12,1.06,.96),l);gl_FragColor=vec4(mix(c,k,smoothstep(f*.6,f,d)),1.);}"));
-gl.linkProgram(pg);gl.useProgram(pg);gl.enable(gl.DEPTH_TEST);
-const U=n=>gl.getUniformLocation(pg,n),um=U("m"),ue=U("e"),uf=U("f"),uk=U("k"),ul=U("l"),ut=U("t"),uoff=U("off");
-const aP=gl.getAttribLocation(pg,"p"),aC=gl.getAttribLocation(pg,"c"),aA=gl.getAttribLocation(pg,"a"),aU=gl.getAttribLocation(pg,"uv");
+let pg=null,um=null,ue=null,uf=null,uk=null,ul=null,ut=null,uoff=null,aP=-1,aC=-1,aA=-1,aU=-1;
 let atlasTex=null;
+function initMainGL(){
+  if(!gl||glLost)return false;
+  skyPg=gl.createProgram();
+  gl.attachShader(skyPg,sh(35633,"attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.9999,1.);}"));
+  gl.attachShader(skyPg,sh(35632,"precision mediump float;varying vec2 v;uniform vec3 topC,horC;uniform float hz;void main(){float t=smoothstep(hz-0.55,hz+0.12,v.y);vec3 c=mix(horC,topC,t);gl_FragColor=vec4(c,1.);}"));
+  gl.linkProgram(skyPg);
+  sBuf=gl.createBuffer();gl.bindBuffer(34962,sBuf);gl.bufferData(34962,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),35044);
+  sLocP=gl.getAttribLocation(skyPg,"p");
+  sTop=gl.getUniformLocation(skyPg,"topC");sHor=gl.getUniformLocation(skyPg,"horC");sHz=gl.getUniformLocation(skyPg,"hz");
+
+  pg=gl.createProgram();
+  gl.attachShader(pg,sh(35633,"attribute vec3 p,c;attribute float a;attribute vec2 uv;uniform mat4 m;uniform vec3 e;uniform vec2 off;uniform float t;varying vec3 v;varying vec2 x;varying float d,q;void main(){vec3 s=vec3(p.x+off.x,p.y,p.z+off.y);if(mod(a,16.)==9.)s.y+=sin(t*2.+s.x+s.z*.7)*.07-.1;gl_Position=m*vec4(s,1.);v=c;x=uv+(mod(a,16.)==9.?vec2(sin(t*.7)*.0004,0.):vec2(0.));q=a;d=distance(s.xz,e.xz);}"));
+  gl.attachShader(pg,sh(35632,"precision mediump float;uniform float f,l;uniform vec3 k;uniform sampler2D s;varying vec3 v;varying vec2 x;varying float d,q;void main(){vec4 T=texture2D(s,x);if(T.a<.5)discard;vec3 c=v.r>1.5?v-2.:v;c*=T.rgb;if(v.r<=1.5)c*=q>15.5?vec3(.6,.56,.52):mix(vec3(.28,.34,.6),vec3(1.12,1.06,.96),l);gl_FragColor=vec4(mix(c,k,smoothstep(f*.6,f,d)),1.);}"));
+  gl.linkProgram(pg);gl.useProgram(pg);gl.enable(gl.DEPTH_TEST);
+  const U=n=>gl.getUniformLocation(pg,n);
+  um=U("m");ue=U("e");uf=U("f");uk=U("k");ul=U("l");ut=U("t");uoff=U("off");
+  aP=gl.getAttribLocation(pg,"p");aC=gl.getAttribLocation(pg,"c");aA=gl.getAttribLocation(pg,"a");aU=gl.getAttribLocation(pg,"uv");
+  return true;
+}
+initMainGL();
 function upload(){
+  if(!gl||glLost||gl.isContextLost())return;
   buildAtlas();
   if(!atlasTex)atlasTex=gl.createTexture();
   gl.bindTexture(3553,atlasTex);
@@ -3211,22 +3251,53 @@ function mesh(cx,cz){
     }
   }
   const key=cx+","+cz;
+  if(!gl||glLost||gl.isContextLost())return;
   const m=meshes.get(key)||{b:gl.createBuffer(),cx,cz};
   gl.bindBuffer(34962,m.b);gl.bufferData(34962,meshSB.b.subarray(0,meshSB.n),35044);
   m.n=meshSB.n/9;m.dirty=0;m.cx=cx;m.cz=cz;
   meshes.set(key,m);
 }
-function draw(b,n,mode=4){if(!n)return;gl.bindBuffer(34962,b);gl.vertexAttribPointer(aP,3,5126,false,36,0);gl.vertexAttribPointer(aC,3,5126,false,36,12);gl.vertexAttribPointer(aA,1,5126,false,36,24);gl.vertexAttribPointer(aU,2,5126,false,36,28);gl.drawArrays(mode,0,n)}
-const mb=gl.createBuffer();
+function draw(b,n,mode=4){if(!gl||glLost||!b||!n)return;gl.bindBuffer(34962,b);gl.vertexAttribPointer(aP,3,5126,false,36,0);gl.vertexAttribPointer(aC,3,5126,false,36,12);gl.vertexAttribPointer(aA,1,5126,false,36,24);gl.vertexAttribPointer(aU,2,5126,false,36,28);gl.drawArrays(mode,0,n)}
+let mb=gl?gl.createBuffer():null;
 
 /* Dedicated WebGL shader for 64x64 and 128x128 humanoid skins */
-const skinPg=gl.createProgram();
-gl.attachShader(skinPg,sh(35633,"attribute vec3 p;attribute float shd;attribute vec2 uv;uniform mat4 m;varying vec2 vuv;varying float vs;varying float vd;uniform vec3 e;void main(){gl_Position=m*vec4(p,1.);vuv=uv;vs=shd;vd=distance(p.xz,e.xz);}"));
-gl.attachShader(skinPg,sh(35632,"precision mediump float;varying vec2 vuv;varying float vs;varying float vd;uniform sampler2D s;uniform float f,l;uniform vec3 k;void main(){vec4 T=texture2D(s,vuv);if(T.a<.5)discard;vec3 c=T.rgb*vs*mix(vec3(.34,.40,.64),vec3(1.12,1.06,.98),l);gl_FragColor=vec4(mix(c,k,smoothstep(f*.6,f,vd)),1.);}"));
-gl.linkProgram(skinPg);
-const skP=gl.getAttribLocation(skinPg,"p"),skS=gl.getAttribLocation(skinPg,"shd"),skU=gl.getAttribLocation(skinPg,"uv");
-const skM=gl.getUniformLocation(skinPg,"m"),skE=gl.getUniformLocation(skinPg,"e"),skF=gl.getUniformLocation(skinPg,"f"),skL=gl.getUniformLocation(skinPg,"l"),skK=gl.getUniformLocation(skinPg,"k");
-const skinBuf=gl.createBuffer();
+let skinPg=null,skP=-1,skS=-1,skU=-1,skM=null,skE=null,skF=null,skL=null,skK=null,skinBuf=null;
+function initSkinGL(){
+  if(!gl||glLost)return false;
+  mb=gl.createBuffer();
+  skinPg=gl.createProgram();
+  gl.attachShader(skinPg,sh(35633,"attribute vec3 p;attribute float shd;attribute vec2 uv;uniform mat4 m;varying vec2 vuv;varying float vs;varying float vd;uniform vec3 e;void main(){gl_Position=m*vec4(p,1.);vuv=uv;vs=shd;vd=distance(p.xz,e.xz);}"));
+  gl.attachShader(skinPg,sh(35632,"precision mediump float;varying vec2 vuv;varying float vs;varying float vd;uniform sampler2D s;uniform float f,l;uniform vec3 k;void main(){vec4 T=texture2D(s,vuv);if(T.a<.5)discard;vec3 c=T.rgb*vs*mix(vec3(.34,.40,.64),vec3(1.12,1.06,.98),l);gl_FragColor=vec4(mix(c,k,smoothstep(f*.6,f,vd)),1.);}"));
+  gl.linkProgram(skinPg);
+  skP=gl.getAttribLocation(skinPg,"p");skS=gl.getAttribLocation(skinPg,"shd");skU=gl.getAttribLocation(skinPg,"uv");
+  skM=gl.getUniformLocation(skinPg,"m");skE=gl.getUniformLocation(skinPg,"e");skF=gl.getUniformLocation(skinPg,"f");skL=gl.getUniformLocation(skinPg,"l");skK=gl.getUniformLocation(skinPg,"k");
+  skinBuf=gl.createBuffer();
+  return true;
+}
+initSkinGL();
+if(cv){
+  cv.addEventListener("webglcontextlost",e=>{
+    e.preventDefault();
+    glLost=true;
+    if(typeof say==="function")say("Graphics context lost — restoring…",3000);
+  },false);
+  cv.addEventListener("webglcontextrestored",()=>{
+    glLost=false;
+    try{
+      initMainGL();
+      initSkinGL();
+      atlasTex=null;
+      if(typeof cloudBuf!=="undefined")cloudBuf=null;
+      if(typeof cloudDirty!=="undefined")cloudDirty=true;
+      if(typeof skinTexCache!=="undefined")skinTexCache.clear();
+      meshes.clear();
+      upload();
+      if(typeof say==="function")say("Graphics restored!",2000);
+    }catch(err){
+      console.warn("WebGL restore warning:",err);
+    }
+  },false);
+}
 
 /* --------------------------------------------------------------------------
  * Player, Inventory, Crafting (5,000,000 x 5,000,000 World!)
@@ -5350,14 +5421,15 @@ const to=n!=src&&store_(n)?n:sides(cur_).find(a=>a!=src&&store_(a));if(to)move1(
 let ticks=0,regCoinBuffer=0,regFlushAcc=0,compressorSelMetal="copper";
 setInterval(()=>{
   if(!inWorld||!playing||document.hidden)return;
+  try{
   ticks++;
   const now=Date.now();
   for(const[sk,sv]of[...saplings]){
-    if(now>=sv.growAt){const[sx_,sy_,sz_]=sk.split(",").map(Number);growTree(sx_,sy_,sz_,sv.kind)}
+    if(sv&&now>=sv.growAt){const[sx_,sy_,sz_]=sk.split(",").map(Number);growTree(sx_,sy_,sz_,sv.kind)}
   }
   // Indoor & outdoor crop growth tick
   for(const[ck,cv]of crops){
-    if(cv.stage<3&&now>=cv.nextAt){
+    if(cv&&cv.stage<3&&now>=cv.nextAt){
       cv.stage++;cv.nextAt=now+6500;
       const[cx_,cy_,cz_]=ck.split(",").map(Number);
       const ch=(cx_>>4)+","+(cz_>>4);if(meshes.has(ch))meshes.get(ch).dirty=1;
@@ -5368,6 +5440,7 @@ setInterval(()=>{
   const skYieldChance=((cfg.skills&&cfg.skills.yieldLv)||0)*0.1;
   let spawnerCount=0,vaultDirty=false;
   for(const[k,m]of M){
+    if(!m)continue;
     if(m.d){pipe(k,m);continue}
     const v=edits.get(k);if(!B[v]||!isMachineBlockId(v))continue;
     const bName=B[v][0];
@@ -5438,6 +5511,7 @@ setInterval(()=>{
   }
   if(vaultDirty&&ticks%4===0)saveCfg();
   drawBox();
+  }catch(err){console.warn("Tick error:",err)}
 },500);
 
 let boxKey="",sig="";
@@ -7029,6 +7103,7 @@ function onXRFrame(time,frame){
 }
 
 function render(){
+  if(!gl||glLost||gl.isContextLost())return;
   const effRes=getEffectiveRes();
   const w=Math.max(1,innerWidth*effRes|0),h=Math.max(1,innerHeight*effRes|0);
   if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
@@ -7078,26 +7153,31 @@ function render(){
   renderSceneWithCamera(VP_MAT,EYE_VEC,SKY_VEC,TOPSKY_VEC,hz,ang,dusk,false,ox,oz);
 }
 
-let last=0,tick=0;
+let last=0,tick=0,_loopErrCount=0;
 function loop(t){
   if(vrActive)return;
-  const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
-  fpsAcc+=dt;fpsFrames++;
-  if(fpsAcc>=0.25){
-    fpsVal=Math.round(fpsFrames/fpsAcc);
-    fpsHistory.push(fpsVal);if(fpsHistory.length>60)fpsHistory.shift();
-    tickAdaptivePerf(fpsVal);
-    if(cfg.fpsChart)drawFpsChart();
-    fpsAcc=0;fpsFrames=0;
+  try{
+    const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+    fpsAcc+=dt;fpsFrames++;
+    if(fpsAcc>=0.25){
+      fpsVal=Math.round(fpsFrames/fpsAcc);
+      fpsHistory.push(fpsVal);if(fpsHistory.length>60)fpsHistory.shift();
+      tickAdaptivePerf(fpsVal);
+      if(cfg.fpsChart)drawFpsChart();
+      fpsAcc=0;fpsFrames=0;
+    }
+    for(let i=bits.length-1;i>=0;i--){const q=bits[i];q.t-=dt;if(q.t<=0){bits[i]=bits[bits.length-1];bits.pop()}else{q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt}}
+    if(bits.length>perfAlloc.maxParticles)bits.length=perfAlloc.maxParticles;
+    const lerpK=Math.min(1,dt*12);
+    for(const [,rp] of mpPeers){if(rp.state){rp.rx+=(rp.state.x-rp.rx)*lerpK;rp.ry+=(rp.state.y-rp.ry)*lerpK;rp.rz+=(rp.state.z-rp.rz)*lerpK}}
+    if(!inWorld||screenId==="menu"||screenId==="worlds"){P.yaw+=dt*.07;P.pit=-.28}
+    if(playing){clock+=dt;update(dt);if((tick+=dt)>.25){tick=0;body();renderBuffsBar()}if((modTickAcc+=dt)>=1){modTickAcc=0;runModTicks()}}
+    render();
+  }catch(err){
+    if(_loopErrCount<3){_loopErrCount++;console.warn("Frame recovered:",err)}
+  }finally{
+    requestAnimationFrame(loop);
   }
-  for(let i=bits.length-1;i>=0;i--){const q=bits[i];q.t-=dt;if(q.t<=0){bits[i]=bits[bits.length-1];bits.pop()}else{q.vy-=14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt}}
-  if(bits.length>perfAlloc.maxParticles)bits.length=perfAlloc.maxParticles;
-  const lerpK=Math.min(1,dt*12);
-  for(const [,rp] of mpPeers){if(rp.state){rp.rx+=(rp.state.x-rp.rx)*lerpK;rp.ry+=(rp.state.y-rp.ry)*lerpK;rp.rz+=(rp.state.z-rp.rz)*lerpK}}
-  if(!inWorld||screenId==="menu"||screenId==="worlds"){P.yaw+=dt*.07;P.pit=-.28}
-  if(playing){clock+=dt;update(dt);if((tick+=dt)>.25){tick=0;body();renderBuffsBar()}if((modTickAcc+=dt)>=1){modTickAcc=0;runModTicks()}}
-  render();
-  requestAnimationFrame(loop);
 }
 
 /* --------------------------------------------------------------------------
@@ -7148,7 +7228,7 @@ function updatePauseStats(){
 function open_(){if(!inWorld)return;show("bag");ui()}
 
 function clearWorldState(){
-  for(const[,m]of meshes)gl.deleteBuffer(m.b);
+  if(gl&&!glLost)for(const[,m]of meshes)if(m&&m.b)gl.deleteBuffer(m.b);
   meshes.clear();chunks.clear();clearAllEdits();M.clear();crops.clear();
   lwState.active=false;lwState.matchDone=false;lwState.round=1;lwState.playerWins=0;lwState.aiWins=0;
   worldTemplate="classic";dimension="overworld";overworldSnapshot=null;
@@ -8584,7 +8664,7 @@ const DEVICE_MODES=[["auto","Auto"],["pc","PC"],["mobile","Mobile"],["steamdeck"
 function resolveDevice(){
   if(cfg.device&&cfg.device!=="auto")return cfg.device;
   if(vrActive)return"vr";
-  if(matchMedia("(pointer:coarse)").matches||Math.min(window.innerWidth,window.innerHeight)<600)return"mobile";
+  if((typeof matchMedia==="function"&&matchMedia("(pointer:coarse)").matches)||Math.min(window.innerWidth,window.innerHeight)<600)return"mobile";
   return"pc";
 }
 function applyDeviceProfile(){
@@ -9277,8 +9357,8 @@ if(URL_PARAMS.get("autostart")==="1"){
 }else{
   show("menu");
 }
-requestAnimationFrame(loop);
-const nj=$("nojs");if(nj)nj.remove();
+if(gl&&!glLost)requestAnimationFrame(loop);
+if(gl){const nj=$("nojs");if(nj)nj.remove();}
 </script>
 <script type="module">
 /* Dingle Craft Global Cloud Bridge (Firebase Auth + Firestore) */
@@ -9970,11 +10050,11 @@ async function bootstrapFirebase() {
       if (user) {
         await ensureUserProfile(user);
         await cloudApi.refreshFriends();
-        if (typeof renderSkins === "function") renderSkins();
+        try { if (typeof renderSkins === "function") renderSkins(); } catch (_) {}
       } else {
         currentProfile = null;
         notifyUI();
-        if (typeof renderSkins === "function") renderSkins();
+        try { if (typeof renderSkins === "function") renderSkins(); } catch (_) {}
       }
     });
   } catch (err) {

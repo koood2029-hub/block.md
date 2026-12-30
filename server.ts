@@ -8,7 +8,18 @@ import { RelayHub } from './src/server/relayLogic.ts';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = parseInt(process.env.PORT || '3000', 10);
+function readCliArg(flag: string): string | undefined {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === flag && args[i + 1]) return args[i + 1];
+    if (arg.startsWith(`${flag}=`)) return arg.slice(flag.length + 1);
+  }
+  return undefined;
+}
+
+const PORT = parseInt(readCliArg('--port') || process.env.PORT || '3000', 10);
+const HOST = readCliArg('--host') || process.env.HOST || '0.0.0.0';
 const isProd = process.env.NODE_ENV === 'production';
 const GAME_HTML = path.join(__dirname, 'Build X.html');
 const DIST_DIR = path.join(__dirname, 'dist');
@@ -247,7 +258,7 @@ async function createServer() {
     app.get('*', serveGameHtml);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, HOST, () => {
     console.log(`\nBuild X Multiplayer & VR Server running on http://localhost:${PORT}`);
     const nets = os.networkInterfaces();
     for (const name of Object.keys(nets)) {
@@ -257,6 +268,10 @@ async function createServer() {
         }
       }
     }
+  });
+  server.on('error', (err) => {
+    console.error(`Failed to bind Build X server on ${HOST}:${PORT}:`, err);
+    process.exit(1);
   });
 }
 

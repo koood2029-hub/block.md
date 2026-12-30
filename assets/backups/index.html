@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dingle Craft — Backup Archive (backup-game)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#0b1220;color:#f4f7fb;font:600 14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 18px}
+  main{max-width:860px;margin:0 auto}
+  h1{font-size:28px;font-weight:900;color:#ffcf4a;margin-bottom:6px}
+  p.sub{color:#a9b8cf;margin-bottom:24px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#8fa4c4;margin:22px 0 10px}
+  .grid{display:grid;gap:12px}
+  .card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:14px 16px}
+  .meta b{display:block;font-size:15px;color:#fff}
+  .meta span{font-size:12px;color:#a9b8cf;font-weight:500}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:800;font-size:13px;background:#ffcf4a;color:#2b1c00}
+  a.btn.sec{background:rgba(255,255,255,0.1);color:#f4f7fb;border:1px solid rgba(255,255,255,0.18)}
+  .note{margin-top:24px;padding:12px 14px;border-radius:12px;background:rgba(86,168,255,0.1);border:1px solid rgba(86,168,255,0.3);color:#cfe4ff;font-size:12.5px;font-weight:500}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dingle Craft — Pre-Overhaul Backups</h1>
+  <p class="sub">Snapshot release <strong>backup-game</strong> saved before the full game overhaul and revamp.</p>
+
+  <h2>Current Main Version (Backup #1)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="meta">
+        <b>Main Current Source (Build X.html)</b>
+        <span>475 KB · Full readable HTML source with WebGL fallback &amp; context-loss recovery</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="./01-main-current-source.html">Play / Open</a>
+        <a class="btn sec" href="./01-main-current-source.html" download>Download</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="meta">
+        <b>Main Current Compiled (Single-File Bundle)</b>
+        <span>378 KB (121 KB gzipped) · Compressed standalone build</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="./01-main-current-compiled.html">Play / Open</a>
+        <a class="btn sec" href="./01-main-current-compiled.html" download>HTML</a>
+        <a class="btn sec" href="./01-main-current-compiled.html.gz" download>.gz</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Older Preserved Version</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="meta">
+        <b>Original Build X Archive</b>
+        <span>138 KB · Earliest preserved Build X HTML snapshot (plus original server &amp; readme)</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="./02-older-original-build-x.html">Play / Open</a>
+        <a class="btn sec" href="./02-older-original-server.js" download>Server .js</a>
+        <a class="btn sec" href="./02-older-original-readme.txt" download>Readme</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Full Project Snapshot</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="meta">
+        <b>dingle-craft-backup-game.tar.gz</b>
+        <span>508 KB · Complete pre-overhaul codebase (server, client, Android wrapper, workflows, docs &amp; rules)</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="./dingle-craft-backup-game.tar.gz" download>Download Full Backup</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    Note: Intermediate versions (between the original Build X snapshot and the current pre-overhaul main version) were not stored in this workspace's history, so only genuine preserved HTML builds are archived here.
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: Publish backup-game Release
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish backup-game GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: backup-game
+          name: "Dingle Craft — backup-game (Full Pre-Overhaul Backup)"
+          body_path: releases/backup-game.md
+          prerelease: false
+          files: |
+            assets/backups/index.html
+            assets/backups/README.md
+            assets/backups/01-main-current-source.html
+            assets/backups/01-main-current-compiled.html
+            assets/backups/01-main-current-compiled.html.gz
+            assets/backups/02-older-original-build-x.html
+            assets/backups/02-older-original-server.js
+            assets/backups/02-older-original-readme.txt
+            assets/backups/dingle-craft-backup-game.tar.gz

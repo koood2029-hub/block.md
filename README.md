@@ -5,7 +5,7 @@ A multiplayer voxel survival, automation, and adventure game playable directly i
 ## Play in the Browser
 
 - **Live Browser Playtest (Multiplayer & Cloud):** https://ais-pre-skcdbaddyysm3vcg2mss2j-394409477966.us-west2.run.app
-- **Offline Single-File Build:** Open [`DingleCraft-Compiled.html`](./DingleCraft-Compiled.html) directly in any modern browser (`375.3 KB`, or download the gzipped bundle [`DingleCraft-Compiled.html.gz`](./DingleCraft-Compiled.html.gz) at `119.8 KB`).
+- **Offline Single-File Build:** Open [`DingleCraft-Compiled.html`](./DingleCraft-Compiled.html) directly in any modern browser (`377.1 KB`, or download the gzipped bundle [`DingleCraft-Compiled.html.gz`](./DingleCraft-Compiled.html.gz) at `120.6 KB`).
 
 ## Android APK Releases (Cloud Servers + Email Gate)
 
@@ -21,9 +21,19 @@ Three versioned APK releases (oldest to latest) are configured to build and publ
 
 See [`CHANGELOG.md`](./CHANGELOG.md) for full patch notes for every release.
 
-## Self-Host Your Own Server
+## Backup Server & Self-Hosting (Failover if Main Server Goes Down)
 
-Want to run your own multiplayer or persistent SMP server? Follow the step-by-step guide in [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+This repository is ready to act as a **second/backup server**:
+
+- **GitHub Pages (Backup Browser Client):** [`.github/workflows/deploy-backup-pages.yml`](./.github/workflows/deploy-backup-pages.yml) automatically builds and deploys `DingleCraft-Compiled.html` to GitHub Pages on every push (enable **Settings → Pages → Source: GitHub Actions** in your repo).
+- **One-Command Terminal Relay Server:** Run `./start-backup-server.sh` (macOS/Linux) or `start-backup-server.bat` (Windows) to start the live multiplayer relay server immediately on port `3000`.
+- **Cloud Backup Relay (24/7 Failover):** Deploy this repo straight to Render (`render.yaml`), Railway/Heroku (`Procfile`), or any Docker host (`Dockerfile`).
+
+Full step-by-step instructions and health checks are in [`SERVER_SETUP.md`](./SERVER_SETUP.md).
+
+## Pre-Overhaul Backup Archive (`backup-game`)
+
+Every preserved HTML version and a complete compressed project snapshot (`dingle-craft-backup-game.tar.gz`) are stored in [`assets/backups/`](./assets/backups/) — open [`assets/backups/index.html`](./assets/backups/index.html) to browse them. Pushing to GitHub automatically publishes the **`backup-game`** release via [`.github/workflows/release-backup-game.yml`](./.github/workflows/release-backup-game.yml) (notes in [`releases/backup-game.md`](./releases/backup-game.md)).
 
 ## License & Copyright
 

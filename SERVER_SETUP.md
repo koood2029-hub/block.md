@@ -96,3 +96,41 @@ If you want global Dingle Coins, friend requests, daily rewards, and the cross-s
 - Verify your server is reachable: `GET https://your-server.example.com/api/ping`
 - List public rooms: `GET https://your-server.example.com/api/rooms?public=1`
 - If mobile clients disconnect on a reverse proxy (Nginx/Caddy), disable response buffering for `/api/events` so Server-Sent Events (SSE) stream immediately (`proxy_buffering off;`).
+
+---
+
+## 6. Using This Repository as a Backup / Failover Server
+
+GitHub itself hosts static sites (via **GitHub Pages**), not long-running Node.js processes. This repo includes **both** a live GitHub Pages browser backup and ready-to-run relay server configs so you can fail over in seconds if your primary Google server goes down:
+
+### Option A — Instant Terminal Backup Relay (Your PC / Mac / Linux Box)
+
+- **macOS / Linux:**
+  ```bash
+  ./start-backup-server.sh
+  ```
+- **Windows:**
+  ```bat
+  start-backup-server.bat
+  ```
+
+Both scripts install missing packages, build `DingleCraft-Compiled.html` + `dist/` if needed, and launch `server.ts` in production mode on port `3000`. You can change the port with `PORT=4000 ./start-backup-server.sh`.
+
+### Option B — Free/Always-On Cloud Backup Relay (Docker / Render / Railway)
+
+- **Render:** Create a new **Blueprint** from this GitHub repo — Render detects [`render.yaml`](./render.yaml) automatically and runs the Docker container with `/api/ping` health checks.
+- **Railway / Heroku-style hosts:** Connect this repo — [`Procfile`](./Procfile) runs `web: node server.ts` automatically.
+- **Docker / VPS:**
+  ```bash
+  docker build -t dingle-craft-backup .
+  docker run -d -p 3000:3000 --name dingle-craft-backup --restart unless-stopped dingle-craft-backup
+  ```
+
+Once the backup relay is online, players switch to it by opening **Multiplayer → Server URL** and pasting the backup HTTPS URL.
+
+### Option C — GitHub Pages Backup Browser Client
+
+1. In your GitHub repo, open **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. On every push to `main` or `master`, [`.github/workflows/deploy-backup-pages.yml`](./.github/workflows/deploy-backup-pages.yml) rebuilds and publishes `DingleCraft-Compiled.html` as your live backup web client. (Players can still connect to any running relay server via **Multiplayer → Server URL**.)
+

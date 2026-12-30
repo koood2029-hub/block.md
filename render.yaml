@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dingle-craft-backup-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/ping
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
